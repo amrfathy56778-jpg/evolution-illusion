@@ -118,7 +118,7 @@ function CriticPage() {
         </p>
       </div>
 
-      <div ref={scrollRef} className="glass rounded-3xl p-4 sm:p-6 min-h-[400px] max-h-[60vh] overflow-y-auto space-y-4">
+      <div ref={scrollRef} className="glass rounded-3xl p-4 sm:p-6 min-h-[240px] sm:min-h-[400px] max-h-[45vh] sm:max-h-[60vh] overflow-y-auto space-y-4">
         {messages.length === 0 && (
           <div className="text-center text-muted-foreground text-sm py-12">
             <div className="mx-auto mb-3 opacity-60 grid place-items-center h-12 w-12 rounded-full border border-current font-black text-base tracking-widest" style={{ color: "var(--c-critic)" }}>AI</div>
