@@ -133,19 +133,20 @@ function PostAIDialog({ post, onClose }: { post: { id: string; title: string; co
               <button
                 key={value}
                 type="button"
+                disabled={loading}
                 aria-pressed={responseLength === value}
                 onClick={() => setResponseLength(value)}
-                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${responseLength === value ? "border-primary bg-primary/20 text-primary" : "border-white/10 text-muted-foreground hover:bg-white/5 hover:text-foreground"}`}
+                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${responseLength === value ? "border-primary bg-primary/20 text-primary" : "border-white/10 text-muted-foreground hover:bg-white/5 hover:text-foreground"}`}
               >
                 {value === "detailed" && <CircleAlert className="me-1 inline h-3.5 w-3.5 text-destructive" aria-hidden="true" />}
                 {label}
               </button>
             ))}
+            <p className="flex flex-wrap items-center gap-1 text-[11px] leading-relaxed text-destructive">
+              <CircleAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>لا تستخدمه إلا إن كنت مضطرا حتى لا يضيع الرصيد اليومي في التجربة.</span>
+            </p>
           </div>
-          <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-destructive">
-            <CircleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>لا تستخدمه إلا إن كنت مضطرا حتى لا يضيع الرصيد اليومي في التجربة.</span>
-          </p>
         </div>
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[280px]">
