@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Send, Loader2 } from "lucide-react";
+import { Send, Loader2, CircleAlert } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { toast } from "sonner";
 import { getSiteLang } from "@/components/AISearchDialog";
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/_app/critic")({
 });
 
 type Msg = { role: "user" | "assistant"; content: string };
+type ResponseLength = "short" | "medium" | "detailed";
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/evolution-critic`;
 
@@ -27,6 +28,7 @@ function CriticPage() {
   const postIndex = usePostIndex();
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [responseLength, setResponseLength] = useState<ResponseLength>("medium");
   const scrollRef = useRef<HTMLDivElement>(null);
   const lastMsgRef = useRef<HTMLDivElement>(null);
 
@@ -69,7 +71,7 @@ function CriticPage() {
           "Content-Type": "application/json",
           Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
         },
-        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })), lang: getSiteLang() }),
+        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })), lang: getSiteLang(), responseLength }),
       });
       if (resp.status === 429) { toast.error("تم تجاوز الحد. حاول لاحقاً."); setLoading(false); return; }
       if (resp.status === 402) { toast.error("نفد رصيد الذكاء الاصطناعي."); setLoading(false); return; }
@@ -118,7 +120,31 @@ function CriticPage() {
         </p>
       </div>
 
-      <div ref={scrollRef} className="glass rounded-3xl p-4 sm:p-6 min-h-[240px] sm:min-h-[400px] max-h-[45vh] sm:max-h-[60vh] overflow-y-auto space-y-4">
+      <div role="group" aria-label="طول الرد" className="flex flex-wrap items-center justify-center gap-2">
+        {([
+          ["short", "إجابة مختصرة"],
+          ["medium", "متوسطة"],
+          ["detailed", "مفصلة"],
+        ] as const).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            disabled={loading}
+            aria-pressed={responseLength === value}
+            onClick={() => setResponseLength(value)}
+            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${responseLength === value ? "border-primary bg-primary/20 text-primary" : "border-white/10 text-muted-foreground hover:bg-white/5 hover:text-foreground"}`}
+          >
+            {value === "detailed" && <CircleAlert className="me-1 inline h-3.5 w-3.5 text-destructive" aria-hidden="true" />}
+            {label}
+          </button>
+        ))}
+        <p className="flex flex-wrap items-center gap-1 text-[11px] leading-relaxed text-destructive">
+          <CircleAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>لا تستخدمه إلا إن كنت مضطرا حتى لا يضيع الرصيد اليومي في التجربة.</span>
+        </p>
+      </div>
+
+      <div ref={scrollRef} className="glass rounded-3xl p-4 sm:p-6 min-h-[400px] max-h-[60vh] overflow-y-auto space-y-4">
         {messages.length === 0 && (
           <div className="text-center text-muted-foreground text-sm py-12">
             <div className="mx-auto mb-3 opacity-60 grid place-items-center h-12 w-12 rounded-full border border-current font-black text-base tracking-widest" style={{ color: "var(--c-critic)" }}>AI</div>

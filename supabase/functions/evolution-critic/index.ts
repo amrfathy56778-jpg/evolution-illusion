@@ -28,6 +28,17 @@ const SYSTEM_PROMPT = `أنت "ناقد التطور الذكي"، عالم مو
 
 // ---------------------------------------------------------------- AI chain
 type Msg = { role: "system" | "user" | "assistant"; content: string };
+type ResponseLength = "short" | "medium" | "detailed";
+
+function normalizeResponseLength(value: unknown): ResponseLength {
+  return value === "short" || value === "detailed" ? value : "medium";
+}
+
+const responseLengthInstructions: Record<ResponseLength, string> = {
+  short: "طول الإجابة: مختصرة جداً؛ أجب مباشرة في فقرة إلى فقرتين، واكتفِ بأهم النقاط دون استطراد أو تكرار.",
+  medium: "طول الإجابة: متوسط؛ قدّم شرحاً واضحاً متوازناً في بضع فقرات، مع أهم الأدلة والاستدلالات ذات الصلة، وتجنب الإطالة غير الضرورية.",
+  detailed: "طول الإجابة: مفصلة؛ توسع في التحليل والأدلة والسياق والاعتراضات ذات الصلة، ونظّم الشرح بوضوح، مع تجنب الحشو والتكرار.",
+};
 
 const enc = new TextEncoder();
 const GEMINI_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
@@ -296,7 +307,8 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const { messages, lang } = await req.json();
+    const { messages, lang, responseLength } = await req.json();
+    const length = normalizeResponseLength(responseLength);
     const LANG_NAMES: Record<string, string> = {
       ar:"Arabic", en:"English", fr:"French", es:"Spanish", de:"German", it:"Italian",
       tr:"Turkish", ru:"Russian", zh:"Chinese", ja:"Japanese", ko:"Korean", pt:"Portuguese",
@@ -314,7 +326,7 @@ Deno.serve(async (req: Request) => {
       .reverse().find((m: any) => m?.role === "user")?.content ?? "";
     const siteContext = await siteKnowledge(String(lastUser));
 
-    const sys = SYSTEM_PROMPT + langDirective + NO_STARS + siteContext + CITATION_RULES;
+    const sys = SYSTEM_PROMPT + langDirective + NO_STARS + `\n\n${responseLengthInstructions[length]}` + siteContext + CITATION_RULES;
 
     const convo: Msg[] = [{ role: "system", content: sys }];
     for (const m of Array.isArray(messages) ? messages : []) {
