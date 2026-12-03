@@ -138,14 +138,16 @@ function PostAIDialog({ post, onClose }: { post: { id: string; title: string; co
                 onClick={() => setResponseLength(value)}
                 className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${responseLength === value ? "border-primary bg-primary/20 text-primary" : "border-white/10 text-muted-foreground hover:bg-white/5 hover:text-foreground"}`}
               >
-                {value === "detailed" && <CircleAlert className="me-1 inline h-3.5 w-3.5 text-destructive" aria-hidden="true" />}
+                {value === "detailed" && responseLength === "detailed" && <CircleAlert className="me-1 inline h-3.5 w-3.5 text-destructive" aria-hidden="true" />}
                 {label}
               </button>
             ))}
-            <p className="flex flex-wrap items-center gap-1 text-[11px] leading-relaxed text-destructive">
-              <CircleAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>لا تستخدمه إلا إن كنت مضطرا حتى لا يضيع الرصيد اليومي في التجربة.</span>
-            </p>
+            {responseLength === "detailed" && (
+              <p className="flex flex-wrap items-center gap-1 text-[11px] leading-relaxed text-destructive">
+                <CircleAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>لا تستخدمه إلا إن كنت مضطرا حتى لا يضيع الرصيد اليومي في التجربة.</span>
+              </p>
+            )}
           </div>
         </div>
 

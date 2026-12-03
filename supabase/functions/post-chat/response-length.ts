@@ -5,9 +5,15 @@ export function normalizeResponseLength(value: unknown): ResponseLength {
 }
 
 export const responseLengthInstructions: Record<ResponseLength, string> = {
-  short: "طول الإجابة: مختصرة جداً؛ أجب مباشرة في فقرة إلى فقرتين، واكتفِ بأهم النقاط دون استطراد أو تكرار.",
-  medium: "طول الإجابة: متوسط؛ قدّم شرحاً واضحاً متوازناً في بضع فقرات، مع أهم الأدلة والاستدلالات ذات الصلة، وتجنب الإطالة غير الضرورية.",
+  short: "طول الإجابة: مختصرة جداً؛ لا تتجاوز 80 كلمة، وأجب مباشرة في فقرة أو فقرتين قصيرتين، واكتفِ بأهم النقاط دون استطراد أو تكرار.",
+  medium: "طول الإجابة: متوسط؛ قدّم شرحاً واضحاً متوازناً في 3 إلى 5 فقرات، ولا تتجاوز 350 كلمة، مع أهم الأدلة والاستدلالات ذات الصلة.",
   detailed: "طول الإجابة: مفصلة؛ توسع في التحليل والأدلة والسياق والاعتراضات ذات الصلة، ونظّم الشرح بوضوح، مع تجنب الحشو والتكرار.",
+};
+
+export const responseLengthMaxOutputTokens: Record<ResponseLength, number> = {
+  short: 256,
+  medium: 768,
+  detailed: 1536,
 };
 
 export function summaryPointRange(length: ResponseLength): string {

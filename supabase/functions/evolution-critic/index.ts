@@ -35,9 +35,14 @@ function normalizeResponseLength(value: unknown): ResponseLength {
 }
 
 const responseLengthInstructions: Record<ResponseLength, string> = {
-  short: "طول الإجابة: مختصرة جداً؛ أجب مباشرة في فقرة إلى فقرتين، واكتفِ بأهم النقاط دون استطراد أو تكرار.",
-  medium: "طول الإجابة: متوسط؛ قدّم شرحاً واضحاً متوازناً في بضع فقرات، مع أهم الأدلة والاستدلالات ذات الصلة، وتجنب الإطالة غير الضرورية.",
+  short: "طول الإجابة: مختصرة جداً؛ لا تتجاوز 80 كلمة، وأجب مباشرة في فقرة أو فقرتين قصيرتين، واكتفِ بأهم النقاط دون استطراد أو تكرار.",
+  medium: "طول الإجابة: متوسط؛ قدّم شرحاً واضحاً متوازناً في 3 إلى 5 فقرات، ولا تتجاوز 350 كلمة، مع أهم الأدلة والاستدلالات ذات الصلة.",
   detailed: "طول الإجابة: مفصلة؛ توسع في التحليل والأدلة والسياق والاعتراضات ذات الصلة، ونظّم الشرح بوضوح، مع تجنب الحشو والتكرار.",
+};
+const responseLengthMaxOutputTokens: Record<ResponseLength, number> = {
+  short: 256,
+  medium: 768,
+  detailed: 1536,
 };
 
 const enc = new TextEncoder();
@@ -109,7 +114,7 @@ function splitMessages(messages: Msg[]) {
 
 type Attempt = { label: string; open: () => Promise<AsyncGenerator<string>> };
 
-function buildAttempts(messages: Msg[]): Attempt[] {
+function buildAttempts(messages: Msg[], maxOutputTokens: number): Attempt[] {
   const keys = aiKeys();
   const { sys, contents } = splitMessages(messages);
   const list: Attempt[] = [];
@@ -128,6 +133,7 @@ function buildAttempts(messages: Msg[]): Attempt[] {
                 contents,
                 systemInstruction: sys ? { parts: [{ text: sys }] } : undefined,
                 safetySettings: SAFETY,
+                generationConfig: { maxOutputTokens },
               }),
             },
           );
@@ -149,7 +155,7 @@ function buildAttempts(messages: Msg[]): Attempt[] {
         const r = await fetchOpen(t.url, {
           method: "POST",
           headers: { Authorization: `Bearer ${t.key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: t.model, messages, stream: true }),
+          body: JSON.stringify({ model: t.model, messages, stream: true, max_tokens: maxOutputTokens }),
         });
         if (!r.ok || !r.body) throw new Error(`${r.status} ${(await r.text().catch(() => "")).slice(0, 180)}`);
         return sseText(r.body, pickOpenAI);
@@ -160,9 +166,9 @@ function buildAttempts(messages: Msg[]): Attempt[] {
   return list;
 }
 
-async function streamAI(messages: Msg[]): Promise<Response> {
+async function streamAI(messages: Msg[], maxOutputTokens: number): Promise<Response> {
   const errors: string[] = [];
-  for (const attempt of buildAttempts(messages)) {
+  for (const attempt of buildAttempts(messages, maxOutputTokens)) {
     let gen: AsyncGenerator<string>;
     try {
       gen = await attempt.open();
@@ -335,7 +341,7 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    return await streamAI(convo);
+    return await streamAI(convo, responseLengthMaxOutputTokens[length]);
   } catch (e) {
     return new Response(
       JSON.stringify({ error: e instanceof Error ? e.message : "unknown" }),

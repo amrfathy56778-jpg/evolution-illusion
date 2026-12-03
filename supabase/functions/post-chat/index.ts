@@ -3,7 +3,7 @@
 // مع الالتزام بمزوّد فقط بعد أول جزء نصّي فعلي، وإنهاء لطيف لأي انقطاع أثناء البثّ.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { normalizeResponseLength, responseLengthInstructions, summaryPointRange } from "./response-length.ts";
+import { normalizeResponseLength, responseLengthInstructions, responseLengthMaxOutputTokens, summaryPointRange } from "./response-length.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -95,7 +95,7 @@ function splitMessages(messages: Msg[]) {
 
 type Attempt = { label: string; open: () => Promise<AsyncGenerator<string>> };
 
-function buildAttempts(messages: Msg[]): Attempt[] {
+function buildAttempts(messages: Msg[], maxOutputTokens: number): Attempt[] {
   const keys = aiKeys();
   const { sys, contents } = splitMessages(messages);
   const list: Attempt[] = [];
@@ -114,6 +114,7 @@ function buildAttempts(messages: Msg[]): Attempt[] {
                 contents,
                 systemInstruction: sys ? { parts: [{ text: sys }] } : undefined,
                 safetySettings: SAFETY,
+                generationConfig: { maxOutputTokens },
               }),
             },
           );
@@ -135,7 +136,7 @@ function buildAttempts(messages: Msg[]): Attempt[] {
         const r = await fetchOpen(t.url, {
           method: "POST",
           headers: { Authorization: `Bearer ${t.key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ model: t.model, messages, stream: true }),
+          body: JSON.stringify({ model: t.model, messages, stream: true, max_tokens: maxOutputTokens }),
         });
         if (!r.ok || !r.body) throw new Error(`${r.status} ${(await r.text().catch(() => "")).slice(0, 180)}`);
         return sseText(r.body, pickOpenAI);
@@ -146,9 +147,9 @@ function buildAttempts(messages: Msg[]): Attempt[] {
   return list;
 }
 
-async function streamAI(messages: Msg[]): Promise<Response> {
+async function streamAI(messages: Msg[], maxOutputTokens: number): Promise<Response> {
   const errors: string[] = [];
-  for (const attempt of buildAttempts(messages)) {
+  for (const attempt of buildAttempts(messages, maxOutputTokens)) {
     let gen: AsyncGenerator<string>;
     try {
       gen = await attempt.open();
@@ -326,7 +327,7 @@ Deno.serve(async (req) => {
       baseMessages.push({ role: "system", content: "تذكير صارم: أنت ناقد شديد لنظرية التطور وكاتب فصيح وأكاديمي متمكن. أجب بروح نقدية حادة، واستعمل سخرية ذكية من تناقضات الفكرة حين تناسب السياق، من غير سخرية من الأشخاص ومن غير أن تحل البلاغة محل الدليل. لا تتحول إلى موقف محايد أو مدافع، حتى لو كانت الأسئلة متابعة لتلخيص سابق." });
     }
 
-    return await streamAI(baseMessages);
+    return await streamAI(baseMessages, responseLengthMaxOutputTokens[length]);
   } catch (e) {
     return new Response(JSON.stringify({ error: e instanceof Error ? e.message : "Unknown" }), {
       status: 500, headers: { ...cors, "Content-Type": "application/json" },

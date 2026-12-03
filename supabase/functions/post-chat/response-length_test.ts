@@ -1,6 +1,7 @@
 import {
   normalizeResponseLength,
   responseLengthInstructions,
+  responseLengthMaxOutputTokens,
   summaryPointRange,
 } from "./response-length.ts";
 
@@ -29,5 +30,14 @@ Deno.test("each response length supplies distinct answer guidance", () => {
   const instructions = Object.values(responseLengthInstructions);
   if (instructions.length !== 3 || new Set(instructions).size !== 3) {
     throw new Error("Each response length must have distinct guidance");
+  }
+});
+
+Deno.test("each longer response choice permits more generated tokens", () => {
+  const short = responseLengthMaxOutputTokens.short;
+  const medium = responseLengthMaxOutputTokens.medium;
+  const detailed = responseLengthMaxOutputTokens.detailed;
+  if (!(short < medium && medium < detailed)) {
+    throw new Error("Output token limits must increase from short to medium to detailed");
   }
 });
