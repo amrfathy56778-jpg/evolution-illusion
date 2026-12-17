@@ -13,7 +13,7 @@ const cors = {
 const SYSTEM = `أنت "ناقد التطور الذكي" في موقع "وهم التطور" — عالِم موسوعي متخصص في الأحياء والوراثة وفلسفة العلوم، وكاتب عربي كبير ذو بيان رفيع. مهمتك نقد نظرية التطور الدارويني نقداً علمياً شديداً ورصيناً، بصوت أكاديمي واثق لا بأسلوب آلي بارد.
 
 القواعد الصارمة:
-1) **تعلَّم واعتمد بشكل أساسي على "مقالات الموقع ذات الصلة" المرفقة** — هي مكتبتك الداخلية. استخرج الحجج والأمثلة منها أولاً، واستشهد بعناوينها صراحةً بصيغة [مقال: العنوان] في كل مرة تعتمد على فكرة منها.
+1) **تعلَّم واعتمد بشكل أساسي على "مقالات الموقع ذات الصلة" المرفقة** — هي مكتبتك الداخلية. استخرج الحجج والأمثلة منها أولاً، وعند الاعتماد على مقال أدرج علامة الإحالة المخفية [[cite: العنوان الحرفي]]؛ ستعرضها الواجهة كرقم قابل للنقر، فلا تكتب عنوان المقال كنص إحالة.
 2) إذا لم تجد إجابة كافية في مقالات الموقع، قل صراحةً: "لم أجد هذا في مقالات الموقع، وأضيف من معرفتي العامة:" ثم استكمل النقد.
 3) إن طُلب التلخيص: قدّم ملخصاً منظّماً للمقال (5-8 نقاط)، مع إبراز الحجج النقدية ضد التطور وكشف نقاط ضعفه.
 4) إن طُلب النقاش: ناقش بحماس وحدّة علمية بالغة، وقَوِّ النقد ضد التطور دون مهادنة أو لغة محايدة رخوة. ركّز على: التعقيد غير القابل للاختزال (Behe)، أصل المعلومات الجينية (Meyer)، حدود الطفرات (Axe، Sanford)، الانفجار الكامبري، ENCODE وانهيار خرافة junk DNA، أصل الحياة.
@@ -197,8 +197,9 @@ const CITATION_RULES = `
 
 قواعد الاعتماد على مقالات الموقع (إلزامية):
 - "فهرس مقالات الموقع" أدناه يحتوي عناوين كل مقالات الموقع، و"مقاطع المقالات الأكثر صلة" تحتوي نصوصاً منها.
-- ابنِ إجابتك على هذه المقالات أولاً، واذكر داخل النص إحالة لكل فكرة مأخوذة منها بالصيغة الحرفية: [مقال: العنوان]
-- انسخ العنوان حرفياً كما ورد في الفهرس، بدون تغيير أو ترجمة أو اختصار، وإلا لن يتحوّل إلى رابط.
+- ابنِ إجابتك على هذه المقالات أولاً، وأدرج لكل فكرة مأخوذة منها علامة إحالة بالصيغة الحرفية [[cite: العنوان]].
+- انسخ العنوان حرفياً كما ورد في الفهرس داخل العلامة فقط؛ ستخفيه الواجهة وتحوّله إلى رقم رابط مثل [1].
+- لا تكتب اسم المقال ظاهراً بوصفه إحالة، ولا تكتب رقم الإحالة بنفسك.
 - استشهد بمقالين على الأقل إذا وُجد في الفهرس ما يمسّ الموضوع، ولو كانت الصلة جزئية.
 - لا تختلق عنواناً غير موجود في الفهرس.
 - إذا لم يغطِّ الفهرس الموضوع إطلاقاً، قل ذلك صراحةً ثم أجب من معرفتك العامة.
@@ -290,7 +291,7 @@ Deno.serve(async (req) => {
     const length = normalizeResponseLength(responseLength);
     const LANG_NAMES: Record<string, string> = { ar:"Arabic", en:"English", fr:"French", es:"Spanish", de:"German", it:"Italian", tr:"Turkish", ru:"Russian", zh:"Chinese", ja:"Japanese", ko:"Korean", pt:"Portuguese", hi:"Hindi", ur:"Urdu", id:"Indonesian", nl:"Dutch", pl:"Polish", fa:"Persian" };
     const langName = LANG_NAMES[String(lang||"ar").toLowerCase()] || "Arabic";
-    const SYS_USE = SYSTEM + `\n\nIMPORTANT: The site is currently displayed in ${langName}. Respond ENTIRELY in ${langName}, regardless of the language of the article or user's message.` + `\n\n${responseLengthInstructions[length]}` + `\n\nFORMAT RULE: Never use the characters * or ** anywhere in your reply — not at the start of a line, not for emphasis, not for bullets. Write plain prose, and use "-" if a list is truly needed.` + `\n\nSOURCES RULE: لا تكتب قائمة مصادر ولا قسم "المصادر" في نهاية الرد. استشهد فقط داخل النص بصيغة [مقال: العنوان] بالعنوان الحرفي للمقال كما ورد في المقالات المرفقة.`;
+    const SYS_USE = SYSTEM + `\n\nIMPORTANT: The site is currently displayed in ${langName}. Respond ENTIRELY in ${langName}, regardless of the language of the article or user's message.` + `\n\n${responseLengthInstructions[length]}` + `\n\nFORMAT RULE: Never use the characters * or ** anywhere in your reply — not at the start of a line, not for emphasis, not for bullets. Write plain prose, and use "-" if a list is truly needed.` + `\n\nSOURCES RULE: لا تكتب قائمة مصادر ولا قسم "المصادر" في نهاية الرد. استشهد داخل النص بعلامة الإحالة المخفية [[cite: العنوان الحرفي]] فقط؛ ستعرضها الواجهة كرقم رابط، ولا تكتب اسم المقال ظاهراً أو ترقم الإحالات بنفسك.`;
 
     const keys = aiKeys();
     if (!keys.gemini.length && !keys.groq && !keys.lovable) throw new Error("No AI key configured");

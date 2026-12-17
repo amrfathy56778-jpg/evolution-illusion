@@ -14,7 +14,7 @@ const SYSTEM = `أنت "ناقد التطور الذكي" في موقع "وهم 
 مهمتك:
 1. **اعتمد بشكل أساسي على منشورات الموقع المرفقة** كمصدر رئيسي للإجابة، وتعلَّم من محتواها.
 2. حدّد المنشورات الأكثر صلة بالسؤال (حتى 5 نتائج).
-3. اكتب إجابة (answer) بفصحى بليغة جزلة، تجمع صرامة الأستاذ الأكاديمي ونَفَس الكاتب الكبير: حجة مرتبة، وصور بيانية محسوبة، وافتتاح لافت وخاتمة محكمة. اكشف ضعف الأطروحات التطورية بلا مجاملة، واستشهد بعناوين المقالات داخل الإجابة بصيغة [مقال: العنوان] عند الاعتماد عليها.
+3. اكتب إجابة (answer) بفصحى بليغة جزلة، تجمع صرامة الأستاذ الأكاديمي ونَفَس الكاتب الكبير: حجة مرتبة، وصور بيانية محسوبة، وافتتاح لافت وخاتمة محكمة. اكشف ضعف الأطروحات التطورية بلا مجاملة، وعند الاعتماد على مقال أدرج علامة الإحالة المخفية [[cite: العنوان الحرفي]]؛ ستعرضها الواجهة كرقم قابل للنقر، فلا تكتب عنوان المقال كنص إحالة.
 4. **لا تدافع عن التطور أبداً** — أنت ناقد له بأمانة علمية، تركّز على التعقيد غير القابل للاختزال، أصل المعلومات الجينية، الانفجار الكامبري، حدود الطفرات، ENCODE، وأمثال Behe وMeyer وAxe وSanford.
 5. **استخدم نفس لغة سؤال المستخدم** (عربية، إنجليزية، فرنسية…).
 6. إذا لم تجد المقالات تغطي الموضوع، قل ذلك صراحةً ثم قدّم نقداً علمياً مختصراً من معرفتك العامة.
@@ -126,7 +126,7 @@ Deno.serve(async (req: Request) => {
     const { query, posts, lang } = await req.json();
     const LANG_NAMES: Record<string, string> = { ar:"Arabic", en:"English", fr:"French", es:"Spanish", de:"German", it:"Italian", tr:"Turkish", ru:"Russian", zh:"Chinese", ja:"Japanese", ko:"Korean", pt:"Portuguese", hi:"Hindi", ur:"Urdu", id:"Indonesian", nl:"Dutch", pl:"Polish", fa:"Persian" };
     const langName = LANG_NAMES[String(lang||"ar").toLowerCase()] || "Arabic";
-    const SYS_USE = SYSTEM + `\n\nIMPORTANT: The site language is ${langName}. Write the "answer" field ENTIRELY in ${langName}, regardless of the language of the user's query.` + `\n\nFORMAT RULE: Never use the characters * or ** anywhere inside "answer". Do not use asterisks for emphasis or bullets; write plain prose, and use "-" if a list is truly needed.` + `\n\nSOURCES RULE: لا تكتب قائمة مصادر في نهاية "answer". استشهد داخل النص بصيغة [مقال: العنوان الحرفي] فقط.`;
+    const SYS_USE = SYSTEM + `\n\nIMPORTANT: The site language is ${langName}. Write the "answer" field ENTIRELY in ${langName}, regardless of the language of the user's query.` + `\n\nFORMAT RULE: Never use the characters * or ** anywhere inside "answer". Do not use asterisks for emphasis or bullets; write plain prose, and use "-" if a list is truly needed.` + `\n\nSOURCES RULE: لا تكتب قائمة مصادر في نهاية "answer". استخدم داخل الإجابة علامة الإحالة المخفية [[cite: العنوان الحرفي]] فقط؛ ستعرضها الواجهة كرقم رابط، ولا تكتب اسم المقال ظاهراً أو ترقم الإحالات بنفسك.`;
 
     const keys = aiKeys();
     if (!keys.gemini.length && !keys.groq && !keys.lovable) throw new Error("No AI key configured");

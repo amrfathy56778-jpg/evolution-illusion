@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { resolveAiCitationParts } from "@/lib/aiCitationText";
 
 export type PostRef = { id: string; title: string };
 
@@ -44,39 +45,29 @@ export function findPost(title: string, index: PostRef[]): PostRef | undefined {
   );
 }
 
-const TOKEN = /\[(?:مقال|Article|article)\s*:\s*([^\]]+)\]/g;
-
-/** يحوّل [مقال: العنوان] إلى روابط ماركداون مباشرة. */
+/** يحوّل إحالات المقالات المخفية إلى روابط رقمية بصيغة [1]. */
 export function toMarkdownLinks(text: string, index: PostRef[]): string {
   if (!text) return text;
-  return text.replace(TOKEN, (m, title: string) => {
-    const p = findPost(title, index);
-    return p ? `[${p.title}](/post/${p.id})` : title.trim();
-  });
+  return resolveAiCitationParts(text, (title) => findPost(title, index))
+    .map((part) => {
+      if (part.type === "text") return part.value;
+      return part.post ? `[${part.number}](/post/${part.post.id})` : `[${part.number}]`;
+    })
+    .join("");
 }
 
-/** يحوّل [مقال: العنوان] إلى عناصر Link داخل نص عادي. */
+/** يعرض إحالات المقالات كأرقام قابلة للنقر، من دون إظهار عنوان المقال. */
 export function linkifyAi(text: string, index: PostRef[]): ReactNode[] {
   if (!text) return [text];
-  const out: ReactNode[] = [];
-  let last = 0;
-  let m: RegExpExecArray | null;
-  const re = new RegExp(TOKEN.source, "g");
-  while ((m = re.exec(text)) !== null) {
-    if (m.index > last) out.push(text.slice(last, m.index));
-    const p = findPost(m[1], index);
-    out.push(
-      p ? (
-        <Link key={`${m.index}`} to="/post/$id" params={{ id: p.id }}
-          className="font-bold text-primary underline decoration-primary/50 hover:decoration-primary">
-          {p.title}
-        </Link>
-      ) : (
-        <span key={`${m.index}`} className="font-bold">{m[1].trim()}</span>
-      ),
+  return resolveAiCitationParts(text, (title) => findPost(title, index)).map((part, i) => {
+    if (part.type === "text") return part.value;
+    return part.post ? (
+      <Link key={`citation-${i}`} to="/post/$id" params={{ id: part.post.id }}
+        className="font-bold text-primary underline decoration-primary/50 hover:decoration-primary">
+        [{part.number}]
+      </Link>
+    ) : (
+      <span key={`citation-${i}`} className="font-bold">[{part.number}]</span>
     );
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
+  });
 }
