@@ -159,7 +159,7 @@ function Home() {
           <div className="flex gap-2 justify-center pt-1 w-full max-w-[275px] mx-auto">
             <a
               href="#posts-list"
-              className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition-opacity hover:opacity-90"
+              className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition-opacity duration-150 hover:opacity-90"
               style={{ boxShadow: "0 0 24px color-mix(in oklab, var(--primary) 45%, transparent), 0 0 48px color-mix(in oklab, var(--primary) 22%, transparent)" }}
             >
               <BookOpen className="h-5 w-5 shrink-0" />

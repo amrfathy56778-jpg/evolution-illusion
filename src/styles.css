@@ -739,6 +739,7 @@ html.light #hero .hero-card-critic, html.light #hero .hero-card-guest { backgrou
 /* Day mode: reduce hero glows (title, browse button, cards, icon circles).
    Dark mode keeps the full reference glow. */
 html.light #hero h1 { text-shadow: 0 0 12px oklch(0.73 0.19 155 / 0.30), 0 0 4px oklch(0.73 0.19 155 / 0.20) !important; }
+#hero a[href="#posts-list"] { transition-property: opacity, box-shadow; transition-duration: 150ms; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
 html.light #hero a[href="#posts-list"] { box-shadow: 0 0 12px color-mix(in oklab, var(--primary) 25%, transparent), 0 0 24px color-mix(in oklab, var(--primary) 12%, transparent) !important; }
 html.light .hero-card-critic { box-shadow: 0 0 12px color-mix(in oklab, var(--c-critic) 15%, transparent), inset 0 0 8px color-mix(in oklab, var(--c-critic) 8%, transparent) !important; }
 html.light .hero-card-guest { box-shadow: 0 0 12px color-mix(in oklab, var(--c-guest) 15%, transparent), inset 0 0 8px color-mix(in oklab, var(--c-guest) 8%, transparent) !important; }
