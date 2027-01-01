@@ -71,9 +71,9 @@
   --secondary: oklch(0.22 0.04 220);
   --secondary-foreground: oklch(0.98 0.01 220);
   --muted: oklch(0.22 0.04 220);
-  --muted-foreground: oklch(0.8 0.02 220);
+  --muted-foreground: oklch(0.98 0.01 220);
   --accent: oklch(0.32 0.08 210);
-  --accent-foreground: oklch(0.97 0.01 280);
+  --accent-foreground: oklch(0.98 0.01 220);
   --destructive: oklch(0.68 0.22 20);
   --destructive-foreground: oklch(0.98 0.01 280);
   --border: oklch(1 0 0 / 18%);
@@ -113,29 +113,29 @@
 
 /* Light theme overrides */
 html.light {
-  --background: oklch(0.985 0.005 240);
-  --foreground: oklch(0.18 0.03 246);
-  --card: oklch(0.97 0.008 240);
-  --card-foreground: oklch(0.18 0.03 246);
-  --popover: oklch(0.99 0.005 240);
-  --popover-foreground: oklch(0.18 0.03 246);
-  --primary: oklch(0.55 0.16 185);
+  --background: oklch(0.97 0.01 220);
+  --foreground: oklch(0.18 0.05 220);
+  --card: oklch(0.96 0.015 220);
+  --card-foreground: oklch(0.18 0.05 220);
+  --popover: oklch(0.96 0.015 220);
+  --popover-foreground: oklch(0.18 0.05 220);
+  --primary: oklch(0.5 0.16 200);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.94 0.01 240);
-  --secondary-foreground: oklch(0.2 0.03 246);
-  --muted: oklch(0.94 0.01 240);
-  --muted-foreground: oklch(0.42 0.02 250);
-  --accent: oklch(0.92 0.04 215);
-  --accent-foreground: oklch(0.2 0.03 246);
-  --border: oklch(0.18 0.03 246 / 18%);
-  --input: oklch(0.18 0.03 246 / 18%);
+  --secondary: oklch(0.93 0.02 220);
+  --secondary-foreground: oklch(0.18 0.05 220);
+  --muted: oklch(0.93 0.02 220);
+  --muted-foreground: oklch(0.18 0.05 220);
+  --accent: oklch(0.88 0.06 210);
+  --accent-foreground: oklch(0.18 0.05 220);
+  --border: oklch(0.2 0.03 246 / 16%);
+  --input: oklch(0.2 0.03 246 / 16%);
+  --ring: oklch(0.5 0.16 200);
   --glass-bg: oklch(1 0 0 / 0.6);
   --glass-border: oklch(0.18 0.03 246 / 0.16);
   --glass-highlight: oklch(1 0 0 / 0.5);
   --gradient-bg:
-    radial-gradient(ellipse 900px 650px at 12% 8%, oklch(0.78 0.12 185 / 0.18), transparent 58%),
-    radial-gradient(ellipse 760px 580px at 84% 18%, oklch(0.78 0.1 220 / 0.14), transparent 56%),
-    linear-gradient(165deg, oklch(0.985 0.005 240), oklch(0.96 0.01 220));
+    radial-gradient(ellipse 900px 650px at 20% 10%, oklch(0.82 0.12 200 / 0.24), transparent 58%),
+    linear-gradient(165deg, oklch(0.97 0.01 220), oklch(0.94 0.02 210));
 }
 html.light .glass-strong { background: oklch(1 0 0 / 0.78); }
 html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.5 0.15 195), oklch(0.45 0.18 270)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -189,8 +189,8 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
   /* Hero badge pill: current teal in dark mode; reduced (paler, softer)
      color in day mode only. Night mode untouched. */
   .hero-badge-pill {
-    background: oklch(0.6 0.15 200 / 0.40);
-    border: 1px solid oklch(0.7 0.18 200 / 0.45);
+    background: oklch(0.45 0.08 200 / 0.30);
+    border: 1px solid oklch(0.55 0.10 200 / 0.40);
   }
   html.light .hero-badge-pill {
     background: oklch(0.82 0.07 200 / 0.30);

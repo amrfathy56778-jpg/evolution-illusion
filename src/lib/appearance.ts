@@ -253,7 +253,7 @@ function reapplyCurrent() {
 export function loadAppearance() {
   if (typeof window === "undefined") return;
   try {
-    applyFx(localStorage.getItem(FX_KEY) === "1");
+    applyFx(localStorage.getItem(FX_KEY) !== "0");
     applyStyleClass(localStorage.getItem(STYLE_KEY) || DEFAULT_STYLE);
     reapplyCurrent();
     watchMode();
@@ -286,7 +286,7 @@ export function getDesignStyle(): string {
 
 export function getFxOff(): boolean {
   if (typeof window === "undefined") return false;
-  return localStorage.getItem(FX_KEY) === "1";
+  return localStorage.getItem(FX_KEY) !== "0";
 }
 export function setFxOff(off: boolean) {
   localStorage.setItem(FX_KEY, off ? "1" : "0");

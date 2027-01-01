@@ -38,7 +38,7 @@ const antiFouc = `(function(){try{
   ['glass','dna','d1','d3','d4','d5','d6','bayan'].forEach(function(s){d.classList.remove('style-'+s);});
   d.classList.add('style-'+style);
   // FX toggle
-  if(ls.getItem('site.fxOff')==='1') d.classList.add('fx-off');
+  if(ls.getItem('site.fxOff')!=='0') d.classList.add('fx-off');
   // Language
   var lang=ls.getItem('siteLang');
   var m=document.cookie.match(/googtrans=\\/[^/]+\\/([^;]+)/);
