@@ -63,20 +63,28 @@ function Home() {
   const [searchBusy, setSearchBusy] = useState(false);
 
   // Typing animation for the slogan: writes the phrase, then stops (no repeat).
+  // Time-based (requestAnimationFrame): the visible length always comes from
+  // elapsed time, so the speed stays exactly uniform even if the main thread
+  // stalls during load — no part can run faster than the rest.
   const TYPED_TEXT = "الدفاع عن الحقيقة في مواجهة الأوهام";
   const [typed, setTyped] = useState("");
 
   useEffect(() => {
-    let i = 0;
-    let timeout: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      i++;
-      setTyped(TYPED_TEXT.slice(0, i));
-      if (i < TYPED_TEXT.length) timeout = setTimeout(tick, 100);
+    const startAt = performance.now() + 500; // 500ms pause, then type
+    let raf = 0;
+    const step = (now: number) => {
+      const elapsed = now - startAt;
+      if (elapsed < 0) {
+        raf = requestAnimationFrame(step);
+        return;
+      }
+      const n = Math.min(TYPED_TEXT.length, Math.floor(elapsed / 100) + 1);
+      setTyped(TYPED_TEXT.slice(0, n));
+      if (n < TYPED_TEXT.length) raf = requestAnimationFrame(step);
       // stop at end — no repeat
     };
-    timeout = setTimeout(tick, 500);
-    return () => clearTimeout(timeout);
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
@@ -143,7 +151,7 @@ function Home() {
           </h1>
           <p className="text-base sm:text-lg font-bold text-muted-foreground max-w-xl mx-auto min-h-[1.75rem] whitespace-nowrap overflow-hidden text-ellipsis" aria-label={TYPED_TEXT}>
             <span>{typed}</span>
-            {typed.length < TYPED_TEXT.length && (
+            {typed.length > 0 && typed.length < TYPED_TEXT.length && (
               <span className="inline-block w-[2px] h-[1em] align-[-0.15em] mx-1 bg-primary animate-pulse" />
             )}
           </p>
