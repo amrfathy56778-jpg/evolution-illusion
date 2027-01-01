@@ -119,7 +119,7 @@ function GuestPost() {
       : { c: "var(--c-guest)", icon: <AlertTriangle className="h-12 w-12 mx-auto"/>, t: "يحتاج مراجعة" };
     return (
       <div className="max-w-2xl mx-auto space-y-4">
-        <div className="text-center glass rounded-3xl p-6 space-y-2 glow-warm">
+        <div className="text-center glass rounded-3xl p-6 space-y-2">
           <div style={{ color: tone.c }}>{tone.icon}</div>
           <h2 className="text-2xl font-bold">تم إرسال منشورك</h2>
           <p className="text-xs text-muted-foreground">سيتأكّد المشرفون من القرار قبل النشر النهائي.</p>
@@ -148,7 +148,7 @@ function GuestPost() {
       <form onSubmit={submit} className="editor-host glass rounded-3xl p-2 sm:p-4 space-y-3">
         {/* Submit button (top) */}
         <button type="submit" disabled={loading}
-          className="w-full bg-primary text-primary-foreground rounded-xl py-3 font-bold text-sm hover:opacity-90 transition glow-warm flex items-center justify-center gap-2 disabled:opacity-50"
+          className="w-full bg-primary text-primary-foreground rounded-xl py-3 font-bold text-sm hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-50"
           style={{ background: "var(--c-guest)", color: "oklch(0.15 0.05 50)" }}>
           {loading ? <><Loader2 className="h-4 w-4 animate-spin"/> جارٍ مراجعة AI…</> : <><Send className="h-4 w-4" /> إرسال ومراجعة بالذكاء الاصطناعي</>}
         </button>
@@ -184,7 +184,7 @@ function GuestPost() {
           <RephraseButton html={form.content} onRephrased={(html)=>setForm({...form, content: html})}/>
         </div>
         <button type="submit" disabled={loading}
-          className="w-full bg-primary text-primary-foreground rounded-xl py-3 font-bold text-sm hover:opacity-90 transition glow-warm flex items-center justify-center gap-2 disabled:opacity-50"
+          className="w-full bg-primary text-primary-foreground rounded-xl py-3 font-bold text-sm hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-50"
           style={{ background: "var(--c-guest)", color: "oklch(0.15 0.05 50)" }}>
           {loading ? <><Loader2 className="h-4 w-4 animate-spin"/> جارٍ مراجعة AI…</> : <><Send className="h-4 w-4" /> إرسال ومراجعة بالذكاء الاصطناعي</>}
         </button>

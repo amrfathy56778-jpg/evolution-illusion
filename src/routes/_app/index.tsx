@@ -146,7 +146,6 @@ function Home() {
             style={{
               fontFamily: '"Noto Sans Arabic", "Cairo", sans-serif',
               color: "oklch(0.73 0.19 155)",
-              textShadow: "0 0 22px oklch(0.73 0.19 155 / 0.55), 0 0 8px oklch(0.73 0.19 155 / 0.4)",
             }}
           >
             وهم التطور
@@ -263,7 +262,6 @@ function Home() {
             style={{
               fontFamily: '"Amiri Quran", "Amiri", "Tajawal", serif',
               color: "oklch(0.78 0.14 175)",
-              textShadow: "0 0 18px oklch(0.78 0.14 175 / 0.45)",
             }}
           >
             بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
@@ -274,7 +272,6 @@ function Home() {
             style={{
               fontFamily: '"Amiri Quran", "Amiri", "Tajawal", serif',
               color: "oklch(0.82 0.12 165)",
-              textShadow: "0 0 14px oklch(0.82 0.12 165 / 0.35)",
             }}
           >
             ﴿ أَمْ جَعَلُوا لِلَّهِ شُرَكَاءَ خَلَقُوا كَخَلْقِهِ فَتَشَابَهَ الْخَلْقُ عَلَيْهِمْ ۚ قُلِ اللَّهُ خَالِقُ كُلِّ شَيْءٍ وَهُوَ الْوَاحِدُ الْقَهَّارُ ﴾

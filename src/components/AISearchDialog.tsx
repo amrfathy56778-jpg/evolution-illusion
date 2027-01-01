@@ -15,7 +15,7 @@ export function AISearchButton({ className = "", children, variant = "solid" }: 
   const base =
     variant === "outline"
       ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-full font-bold text-sm transition-opacity border border-white/25 bg-white/25 text-foreground hover:bg-white/30"
-      : "inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity glow-emerald";
+      : "inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity";
   return (
     <>
       <button

@@ -91,8 +91,6 @@
   --glass-bg: oklch(0.24 0.03 248 / 0.42);
   --glass-border: oklch(1 0 0 / 0.24);
   --glass-highlight: oklch(1 0 0 / 0.12);
-  --shadow-glow: 0 12px 44px -14px oklch(0.8 0.16 185 / 0.4);
-  --shadow-glow-warm: 0 12px 44px -14px oklch(0.84 0.14 85 / 0.38);
   --gradient-bg:
     radial-gradient(ellipse 900px 650px at 20% 10%, oklch(0.45 0.16 200 / 0.32), transparent 58%),
     linear-gradient(165deg, oklch(0.14 0.04 220), oklch(0.1 0.04 210));
@@ -189,8 +187,6 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
     box-shadow: 0 0 0 3px oklch(0.8 0.16 185 / 0.28), 0 10px 24px -18px oklch(0.8 0.16 185 / 0.7);
     outline: none;
   }
-  .glow-emerald { box-shadow: 0 10px 40px -10px oklch(0.78 0.15 195 / 0.5); }
-  .glow-warm { box-shadow: 0 10px 40px -10px oklch(0.82 0.16 55 / 0.5); }
 
   /* Scoped editor-page scroll-FPS fix only — disable backdrop-filter
      inside the editor host on mobile (heavy on long forms with rich text). */
@@ -719,10 +715,9 @@ body > .skiptranslate { display: none !important; }
 }
 .style-d3 .liquid-glass, .style-d3 .glass, .style-d3 .glass-strong, .style-d3 .site-header {
   border: 1px solid oklch(0.7 0.18 200 / 0.45) !important;
-  box-shadow: 0 0 20px oklch(0.7 0.18 200 / 0.25), inset 0 0 12px oklch(0.7 0.18 220 / 0.15) !important;
 }
 
-/* Hero cards keep their own accent borders and glows (reference design), overriding the uniform d3 glass border */
+/* Hero cards keep their own accent borders (reference design), overriding the uniform d3 glass border */
 .style-d3 .hero-card-critic {
   border-color: color-mix(in oklab, var(--c-critic) 45%, transparent) !important;
 }
@@ -731,22 +726,15 @@ body > .skiptranslate { display: none !important; }
 }
 
 /* Hero cards: less transparent (more solid) background, dark and light */
-#hero .hero-card-critic, #hero .hero-card-guest { background: oklch(0.24 0.03 248 / 0.80); box-shadow: none !important; }
+#hero .hero-card-critic, #hero .hero-card-guest { background: oklch(0.24 0.03 248 / 0.80); }
 html.light #hero .hero-card-critic, html.light #hero .hero-card-guest { background: oklch(1 0 0 / 0.90); }
 
-/* Day mode: light effects are reduced across the page. Button, card and icon
-   glows were removed entirely; the remaining glows are halved again here. */
-html.light #hero h1 { text-shadow: 0 0 6px oklch(0.73 0.19 155 / 0.15), 0 0 2px oklch(0.73 0.19 155 / 0.10) !important; }
+/* Day mode: the icon-circle tints are reduced here. All glow shadows were
+   deleted from the code, not hidden behind overrides. */
 html.light #hero .hero-card-critic .rounded-full { background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-critic) 4%, transparent), color-mix(in oklab, var(--c-critic) 1.5%, transparent) 75%) !important; }
 html.light #hero .hero-card-guest .rounded-full { background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-guest) 4%, transparent), color-mix(in oklab, var(--c-guest) 1.5%, transparent) 75%) !important; }
-/* Day mode: the cyan halo on glass surfaces (hero card, header, post cards)
-   and the starfield/glow wash behind the page are halved. */
-html.light.style-d3 .liquid-glass, html.light.style-d3 .glass, html.light.style-d3 .glass-strong, html.light.style-d3 .site-header {
-  box-shadow: 0 0 10px oklch(0.7 0.18 200 / 0.12), inset 0 0 6px oklch(0.7 0.18 220 / 0.08) !important;
-}
+/* Day mode: the starfield wash behind the page is dimmed. */
 html.light.style-d3 body::before { opacity: 0.35; }
-html.light .glow-emerald { box-shadow: 0 10px 40px -10px oklch(0.78 0.15 195 / 0.25) !important; }
-html.light .glow-warm { box-shadow: 0 10px 40px -10px oklch(0.82 0.16 55 / 0.25) !important; }
 /* Day mode only: one white divider between every pair of the four stats
    cells (Tailwind divide-x + divide-x-reverse misplaces the border in RTL
    and drops the divider between the last two cells, so it is done
@@ -828,7 +816,6 @@ html:not(.light) #hero .hero-stats > div + div { border-inline-start: 1px solid 
   border-bottom: 1px solid color-mix(in oklab, var(--primary) 28%, transparent) !important;
   box-shadow: none !important;
 }
-.site-logo { filter: drop-shadow(0 0 12px oklch(0.8 0.16 75 / 0.45)); }
 .style-bayan .site-logo {
   filter: drop-shadow(0 1px 1px oklch(0.25 0.04 55 / 0.65)) drop-shadow(0 0 9px oklch(0.7 0.1 65 / 0.38));
 }
@@ -842,7 +829,6 @@ html:not(.light) #hero .hero-stats > div + div { border-inline-start: 1px solid 
 }
 .style-bayan textarea { border-radius: 18px !important; }
 .style-bayan button { letter-spacing: 0; }
-.style-bayan .glow-emerald { box-shadow: 0 2px 10px color-mix(in oklab, var(--primary) 30%, transparent) !important; }
 
 /* Ensure decorative overlays never trap clicks and stay behind content */
 .style-d1 body, .style-d2 body, .style-d3 body,
