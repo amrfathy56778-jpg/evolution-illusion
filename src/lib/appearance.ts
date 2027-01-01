@@ -14,11 +14,11 @@ export type ThemeVariant = { dark: ThemeTokens; light: ThemeTokens };
 export type ThemePreset = { id: string; name: string } & ThemeVariant;
 
 // Design "styles" — apply as `style-<id>` class on <html>. Styles affect
-// surfaces (glass vs flat vs brutal), rounding, shadows, fonts. Colors are
+// surfaces (glass vs flat vs brutal), rounding, shadows. Colors are
 // independent (from PRESETS/AI). Users can mix any style with any palette.
 export type DesignStyle = { id: string; name: string; description: string; preset?: string };
 // Six full site designs matching the reference mockups. Each design pairs a
-// distinctive style class (fonts, surfaces, decorative accents, layout tweaks)
+// distinctive style class (surfaces, decorative accents, layout tweaks)
 // with a matching color preset that is auto-applied when the design is picked.
 export const STYLES: DesignStyle[] = [
   { id: "d3",        name: "مجرّة سماوية (الأصلي)", description: "توهّج سماوي ونمط تقني",              preset: "d3-cyan-dark" },

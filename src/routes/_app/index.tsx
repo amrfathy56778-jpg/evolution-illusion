@@ -143,10 +143,7 @@ function Home() {
           </p>
           <h1
             className="text-[37px] sm:text-5xl font-black leading-[1.15]"
-            style={{
-              fontFamily: '"Noto Sans Arabic", "Cairo", sans-serif',
-              color: "oklch(0.73 0.19 155)",
-            }}
+            style={{ color: "oklch(0.73 0.19 155)" }}
           >
             وهم التطور
           </h1>
@@ -230,22 +227,22 @@ function Home() {
         <div className="hero-stats relative grid grid-cols-4 divide-x divide-x-reverse divide-white/10 border-t border-white/10">
         <div className="p-3 sm:p-4 text-center">
           <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-evolution)" }} />
-          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-evolution)" }}>{stats.posts}</div>
+          <div className="text-base sm:text-lg font-black" style={{ color: "var(--c-evolution)" }}>{stats.posts}</div>
           <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">منشور</div>
         </div>
         <div className="p-3 sm:p-4 text-center">
           <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-genetics)" }} />
-          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-genetics)" }}>{stats.supervisors}</div>
+          <div className="text-base sm:text-lg font-black" style={{ color: "var(--c-genetics)" }}>{stats.supervisors}</div>
           <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">مشرفين</div>
         </div>
         <div className="p-3 sm:p-4 text-center">
           <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-creation)" }} />
-          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-creation)" }}>{stats.categories}</div>
+          <div className="text-base sm:text-lg font-black" style={{ color: "var(--c-creation)" }}>{stats.categories}</div>
           <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">أقسام</div>
         </div>
         <div className="p-3 sm:p-4 text-center">
           <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-critic)" }} />
-          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-critic)" }}>AI</div>
+          <div className="text-base sm:text-lg font-black" style={{ color: "var(--c-critic)" }}>AI</div>
           <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">نقاشات ذكية</div>
         </div>
         </div>
@@ -260,7 +257,6 @@ function Home() {
             translate="no"
             className="notranslate text-xl sm:text-2xl font-bold"
             style={{
-              fontFamily: '"Amiri Quran", "Amiri", "Tajawal", serif',
               color: "oklch(0.78 0.14 175)",
             }}
           >
@@ -270,7 +266,6 @@ function Home() {
             translate="no"
             className="notranslate text-base sm:text-xl leading-loose max-w-2xl mx-auto px-1"
             style={{
-              fontFamily: '"Amiri Quran", "Amiri", "Tajawal", serif',
               color: "oklch(0.82 0.12 165)",
             }}
           >
