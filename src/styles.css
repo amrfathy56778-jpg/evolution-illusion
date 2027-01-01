@@ -177,14 +177,14 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
      day mode only. Flat solid backgrounds, no radial gradient glow.
      Night mode keeps the exact look it had. */
   .ai-search-outline {
-    background: oklch(0.27 0.07 212);
+    background: oklch(0.27 0.07 200);
     border: 1px solid oklch(0.70 0.12 200 / 0.75);
     color: #ffffff;
   }
   html.light .ai-search-outline {
-    background: oklch(0.95 0.02 205);
+    background: oklch(0.95 0.02 200);
     border: 1px solid oklch(0.62 0.13 200 / 0.85);
-    color: oklch(0.30 0.09 210);
+    color: oklch(0.30 0.09 200);
   }
   /* Hero badge pill: current teal in dark mode; reduced (paler, softer)
      color in day mode only. Night mode untouched. */
