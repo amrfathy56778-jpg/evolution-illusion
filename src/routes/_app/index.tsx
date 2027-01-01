@@ -159,8 +159,7 @@ function Home() {
           <div className="flex gap-2 justify-center pt-1 w-full max-w-[275px] mx-auto">
             <a
               href="#posts-list"
-              className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition-opacity duration-150 hover:opacity-90"
-              style={{ boxShadow: "0 0 24px color-mix(in oklab, var(--primary) 45%, transparent), 0 0 48px color-mix(in oklab, var(--primary) 22%, transparent)" }}
+              className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition-opacity hover:opacity-90"
             >
               <BookOpen className="h-5 w-5 shrink-0" />
               تصفح المقالات
@@ -184,8 +183,8 @@ function Home() {
           <div className="relative flex flex-col h-full min-h-[120px] sm:min-h-[140px] text-right">
             <div className="flex items-start justify-between">
               <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-full grid place-items-center border"
-                   style={{ borderColor: "color-mix(in oklab, var(--c-critic) 60%, transparent)", background: "radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-critic) 15%, transparent), color-mix(in oklab, var(--c-critic) 5%, transparent) 75%)", color: "var(--c-critic)", boxShadow: "0 0 8px color-mix(in oklab, var(--c-critic) 18%, transparent), inset 0 0 6px color-mix(in oklab, var(--c-critic) 10%, transparent)" }}>
-                <svg className="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ filter: "drop-shadow(0 0 3px color-mix(in oklab, var(--c-critic) 40%, transparent))" }}>
+                   style={{ borderColor: "color-mix(in oklab, var(--c-critic) 60%, transparent)", background: "radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-critic) 15%, transparent), color-mix(in oklab, var(--c-critic) 5%, transparent) 75%)", color: "var(--c-critic)", }}>
+                <svg className="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
                   <path d="M12 8h8" />
                   <path d="M12 13h4" />
@@ -212,8 +211,8 @@ function Home() {
           <div className="relative flex flex-col h-full min-h-[120px] sm:min-h-[140px] text-right">
             <div className="flex items-start justify-between">
               <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-full grid place-items-center border"
-                   style={{ borderColor: "color-mix(in oklab, var(--c-guest) 60%, transparent)", background: "radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-guest) 15%, transparent), color-mix(in oklab, var(--c-guest) 5%, transparent) 75%)", color: "var(--c-guest)", boxShadow: "0 0 8px color-mix(in oklab, var(--c-guest) 18%, transparent), inset 0 0 6px color-mix(in oklab, var(--c-guest) 10%, transparent)" }}>
-                <PenLine className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} style={{ filter: "drop-shadow(0 0 3px color-mix(in oklab, var(--c-guest) 40%, transparent))" }} />
+                   style={{ borderColor: "color-mix(in oklab, var(--c-guest) 60%, transparent)", background: "radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-guest) 15%, transparent), color-mix(in oklab, var(--c-guest) 5%, transparent) 75%)", color: "var(--c-guest)", }}>
+                <PenLine className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} />
               </div>
               <ArrowLeft className="h-5 w-5 mt-2.5" style={{ color: "var(--c-guest)" }} />
             </div>
