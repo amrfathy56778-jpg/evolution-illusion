@@ -94,10 +94,10 @@ function Home() {
   return (
     <div className="space-y-5 sm:space-y-6">
      <section id="hero" className="relative overflow-hidden rounded-[2rem] glass-strong"
-          style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%), color-mix(in oklab, var(--card) 94%, transparent)" }}>
+          style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%), var(--card)" }}>
         <div className="absolute inset-0 pointer-events-none opacity-70" style={{ background: "linear-gradient(135deg, color-mix(in oklab, var(--c-critic) 18%, transparent), transparent 35%, color-mix(in oklab, var(--c-genetics) 12%, transparent) 100%)" }} />
         <div className="relative px-5 pt-9 sm:px-8 sm:pt-10 pb-7 text-center space-y-5">
-          <p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-bold tracking-wide text-primary" style={{ background: "oklch(0.6 0.15 200 / 0.20)" }}>
+          <p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-bold tracking-wide text-primary" style={{ background: "oklch(0.6 0.15 200 / 0.40)" }}>
             ◈ تحليل علمي ◈ نقد منهجي ◈ حقيقة موثقة ◈
           </p>
           <h1
@@ -117,7 +117,7 @@ function Home() {
           <div className="flex gap-2 justify-center pt-1 w-full max-w-[275px] mx-auto">
             <a
               href="#posts-list"
-              className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition hover:opacity-90"
+              className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition-opacity hover:opacity-90"
               style={{ boxShadow: "0 0 24px color-mix(in oklab, var(--primary) 45%, transparent), 0 0 48px color-mix(in oklab, var(--primary) 22%, transparent)" }}
             >
               <BookOpen className="h-5 w-5 shrink-0" />
@@ -134,7 +134,7 @@ function Home() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <Link
           to="/critic"
-          className="glass hero-card-critic rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-all relative overflow-hidden"
+          className="glass hero-card-critic rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-transform relative overflow-hidden"
           style={{ borderColor: "color-mix(in oklab, var(--c-critic) 45%, transparent)" }}
         >
           <div className="absolute inset-0 opacity-[0.18] pointer-events-none"
@@ -162,7 +162,7 @@ function Home() {
 
         <Link
           to={isStaff ? "/critique" : "/guest-post"}
-          className="glass hero-card-guest rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-all relative overflow-hidden"
+          className="glass hero-card-guest rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-transform relative overflow-hidden"
           style={{ borderColor: "color-mix(in oklab, var(--c-guest) 45%, transparent)" }}
         >
           <div className="absolute inset-0 opacity-[0.18] pointer-events-none"

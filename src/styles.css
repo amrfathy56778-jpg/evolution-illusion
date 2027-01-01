@@ -732,6 +732,21 @@ body > .skiptranslate { display: none !important; }
   box-shadow: 0 0 22px color-mix(in oklab, var(--c-guest) 28%, transparent), inset 0 0 14px color-mix(in oklab, var(--c-guest) 15%, transparent) !important;
 }
 
+/* Hero cards: less transparent (more solid) background, dark and light */
+#hero .hero-card-critic, #hero .hero-card-guest { background: oklch(0.24 0.03 248 / 0.80); }
+html.light #hero .hero-card-critic, html.light #hero .hero-card-guest { background: oklch(1 0 0 / 0.90); }
+
+/* Day mode: reduce hero glows (title, browse button, cards, icon circles).
+   Dark mode keeps the full reference glow. */
+html.light #hero h1 { text-shadow: 0 0 12px oklch(0.73 0.19 155 / 0.30), 0 0 4px oklch(0.73 0.19 155 / 0.20) !important; }
+html.light #hero a[href="#posts-list"] { box-shadow: 0 0 12px color-mix(in oklab, var(--primary) 25%, transparent), 0 0 24px color-mix(in oklab, var(--primary) 12%, transparent) !important; }
+html.light .hero-card-critic { box-shadow: 0 0 12px color-mix(in oklab, var(--c-critic) 15%, transparent), inset 0 0 8px color-mix(in oklab, var(--c-critic) 8%, transparent) !important; }
+html.light .hero-card-guest { box-shadow: 0 0 12px color-mix(in oklab, var(--c-guest) 15%, transparent), inset 0 0 8px color-mix(in oklab, var(--c-guest) 8%, transparent) !important; }
+html.light #hero .hero-card-critic .rounded-full { box-shadow: 0 0 4px color-mix(in oklab, var(--c-critic) 10%, transparent), inset 0 0 3px color-mix(in oklab, var(--c-critic) 6%, transparent) !important; background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-critic) 8%, transparent), color-mix(in oklab, var(--c-critic) 3%, transparent) 75%) !important; }
+html.light #hero .hero-card-guest .rounded-full { box-shadow: 0 0 4px color-mix(in oklab, var(--c-guest) 10%, transparent), inset 0 0 3px color-mix(in oklab, var(--c-guest) 6%, transparent) !important; background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-guest) 8%, transparent), color-mix(in oklab, var(--c-guest) 3%, transparent) 75%) !important; }
+html.light #hero .hero-card-critic .rounded-full svg { filter: drop-shadow(0 0 2px color-mix(in oklab, var(--c-critic) 20%, transparent)) !important; }
+html.light #hero .hero-card-guest .rounded-full svg { filter: drop-shadow(0 0 2px color-mix(in oklab, var(--c-guest) 20%, transparent)) !important; }
+
 /* --- D4 · papyrus / ancient manuscript --- */
 .style-d4 { font-family: "Amiri", "Cairo", "Traditional Arabic", Georgia, serif; }
 .style-d4 body::before {
