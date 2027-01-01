@@ -177,14 +177,14 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
      day mode only. Flat solid backgrounds, no radial gradient glow.
      Night mode keeps the exact look it had. */
   .ai-search-outline {
-    background: oklch(0.27 0.07 200);
-    border: 1px solid oklch(0.70 0.12 200 / 0.75);
+    background: color-mix(in oklab, var(--primary) 45%, black);
+    border: 1px solid color-mix(in oklab, var(--primary) 80%, transparent);
     color: #ffffff;
   }
   html.light .ai-search-outline {
-    background: oklch(0.95 0.02 200);
-    border: 1px solid oklch(0.62 0.13 200 / 0.85);
-    color: oklch(0.30 0.09 200);
+    background: color-mix(in oklab, var(--primary) 12%, white);
+    border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
+    color: color-mix(in oklab, var(--primary) 70%, black);
   }
   /* Hero badge pill: current teal in dark mode; reduced (paler, softer)
      color in day mode only. Night mode untouched. */
@@ -243,23 +243,13 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
   }
   /* Dark mode: transparent fill so the gradient background shows through */
   .liquid-glass { background: oklch(1 0 0 / 0.04); }
-  .liquid-glass::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 70% 50% at 30% 0%, oklch(1 0 0 / 0.35), transparent 70%),
-      radial-gradient(ellipse 50% 35% at 70% 100%, oklch(1 0 0 / 0.10), transparent 70%);
-  }
+
   .liquid-glass:hover { transform: translate3d(0,-1px,0) scale(1.03); border-color: oklch(1 0 0 / 0.5); }
   .liquid-glass:active { transform: translate3d(0,0,0) scale(0.97); }
   .liquid-glass > * { position: relative; z-index: 1; }
 
   html.light .liquid-glass {
-    background:
-      linear-gradient(135deg,
-        oklch(1 0 0 / 0.55) 0%,
-        oklch(1 0 0 / 0.30) 45%,
-        oklch(1 0 0 / 0.25) 60%,
-        oklch(1 0 0 / 0.45) 100%);
+    background: oklch(1 0 0 / 0.35);
     border: 1px solid oklch(0.18 0.03 246 / 0.18);
     box-shadow:
       inset 0 1px 0 oklch(1 0 0 / 0.7),
@@ -890,13 +880,14 @@ nav [aria-label="pagination"] .liquid-glass:not(.pagination-active):not([aria-cu
 .style-dna body > .ambient-orbs { position: relative; z-index: 1; }
 .style-dna body::before {
   content: "";
-  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; pointer-events: none; z-index: 0;
   background-image:
     radial-gradient(ellipse 70% 50% at 15% 10%, oklch(0.55 0.2 200 / 0.25), transparent 65%),
     url("/hero-dna-cyan.png");
   background-repeat: no-repeat, no-repeat;
   background-position: center, center right;
   background-size: auto, cover;
+  background-attachment: fixed;
   opacity: 0.55;
 }
 @media (max-width: 640px) {
