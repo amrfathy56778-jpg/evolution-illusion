@@ -35,8 +35,18 @@ function Admin() {
     if (isOwner) {
       const { data: inv } = await supabase.from("admin_invites").select("*").order("created_at", { ascending: false });
       setInvites(inv ?? []);
-      const { data: rls } = await supabase.from("user_roles").select("*, profiles!inner(email, display_name)").in("role", ["moderator", "owner"]);
-      setMods(rls ?? []);
+      // Load roles and profiles in two queries: there is no FK between
+      // user_roles and profiles, so the embedded profiles!inner(...) join
+      // fails and the Team list comes back empty.
+      const { data: rls } = await supabase.from("user_roles").select("*").in("role", ["moderator", "owner"]);
+      const roles = rls ?? [];
+      const ids = roles.map((r: any) => r.user_id);
+      let profMap = new Map<string, any>();
+      if (ids.length > 0) {
+        const { data: profs } = await supabase.from("profiles").select("id, email, display_name").in("id", ids);
+        profMap = new Map((profs ?? []).map((p: any) => [p.id, p]));
+      }
+      setMods(roles.map((r: any) => ({ ...r, profiles: profMap.get(r.user_id) ?? null })));
     }
   };
   useEffect(() => { load(); }, [isStaff, isOwner]);
@@ -253,7 +263,7 @@ function Admin() {
             {mods.map((m: any) => (
               <div key={m.id} className="glass rounded-xl p-3 flex items-center justify-between text-xs">
                 <span>
-                  <span className="font-bold">{m.profiles?.display_name ?? m.profiles?.email}</span>
+                  <span className="font-bold">{m.profiles?.display_name ?? m.profiles?.email ?? `عضو (${String(m.user_id).slice(0, 8)})`}</span>
                   <span className="mr-2 px-2 py-0.5 rounded-full bg-white/10">{m.role === "owner" ? "مالك" : "مشرف"}</span>
                 </span>
                 {m.role !== "owner" && m.user_id !== user.id && (
