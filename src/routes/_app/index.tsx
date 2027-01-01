@@ -321,7 +321,7 @@ function Home() {
                     {CAT_LABEL[p.category]}
                   </span>
                 </div>
-                <Link to="/post/$id" params={{ id: p.id }} preload="intent" className="block hover:opacity-80 transition">
+                <Link to="/post/$id" params={{ id: p.id }} preload="intent" viewTransition className="block hover:opacity-80 transition active:scale-[0.98]">
                   <h3 className="font-bold text-base mb-1.5">{p.title}</h3>
                 </Link>
                 <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
@@ -332,7 +332,7 @@ function Home() {
                     {p.author_name ?? "—"} · {new Date(p.created_at).toLocaleDateString("ar")}
                   </span>
                   <div className="flex items-center gap-2">
-                    <Link to="/post/$id" params={{ id: p.id }} preload="intent" className="text-primary font-semibold hover:underline">
+                    <Link to="/post/$id" params={{ id: p.id }} preload="intent" viewTransition className="text-primary font-semibold hover:underline">
                       اقرأ المزيد ←
                     </Link>
                   </div>

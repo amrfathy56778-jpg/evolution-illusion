@@ -1019,3 +1019,22 @@ html.fx-off[class] button[aria-current="page"] {
 [data-sonner-toast].app-toast [data-icon] { color: var(--primary); }
 [data-sonner-toast].app-toast[data-type="error"] { border-color: color-mix(in oklab, var(--destructive) 55%, transparent) !important; }
 [data-sonner-toast].app-toast[data-type="error"] [data-icon] { color: var(--destructive); }
+
+/* Article-open slide transition (View Transitions API, article links only).
+   RTL forward push, like a native mobile screen: the new page slides in
+   from the left and the old page slides out to the right. */
+::view-transition-group(root) { animation-duration: 0.35s; }
+::view-transition-old(root) {
+  animation: vt-article-out 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+::view-transition-new(root) {
+  animation: vt-article-in 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes vt-article-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes vt-article-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}

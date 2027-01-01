@@ -140,8 +140,9 @@ function AISearchDialog({ onClose }: { onClose: () => void }) {
                   to="/post/$id"
                   params={{ id: r.id }}
                   preload="intent"
+                  viewTransition
                   onClick={onClose}
-                  className="block glass rounded-2xl p-3.5 hover:bg-white/5 transition"
+                  className="block glass rounded-2xl p-3.5 hover:bg-white/5 transition active:scale-[0.98]"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
