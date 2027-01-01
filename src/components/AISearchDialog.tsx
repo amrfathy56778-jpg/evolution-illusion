@@ -12,11 +12,11 @@ type Result = { id: string; title: string; reason?: string };
 
 export function AISearchButton({ className = "", children, variant = "solid" }: { className?: string; children?: React.ReactNode; variant?: "solid" | "outline" }) {
   const [open, setOpen] = useState(false);
-  // The outline (hero) button has one fixed look in every theme: dark navy pill
-  // with a solid cyan border and white text, no glow.
+  // The outline (hero) button: dark navy pill in dark mode, light pill in
+  // day mode (see .ai-search-outline in styles.css). Night mode untouched.
   const base =
     variant === "outline"
-      ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-full font-bold text-sm transition-opacity hover:opacity-90"
+      ? "ai-search-outline inline-flex items-center gap-1.5 px-3 py-2 rounded-full font-bold text-sm transition-opacity hover:opacity-90"
       : "inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity";
   return (
     <>
@@ -25,15 +25,7 @@ export function AISearchButton({ className = "", children, variant = "solid" }: 
         title="بحث ذكي بالذكاء الاصطناعي"
         aria-label="بحث ذكي بالذكاء الاصطناعي"
         className={`${base} ${className}`}
-        style={
-          variant === "outline"
-            ? {
-                background: "radial-gradient(ellipse at 50% 45%, oklch(0.27 0.07 212), oklch(0.16 0.05 238))",
-                border: "1px solid oklch(0.70 0.12 200 / 0.75)",
-                color: "#ffffff",
-              }
-            : undefined
-        }
+
       >
         {children ?? (
           <>
