@@ -1029,11 +1029,19 @@ html.fx-off[class] button[aria-current="page"] {
   will-change: transform;
   backface-visibility: hidden;
 }
-::view-transition-old(root) {
+/* Forward (into an article): new page in from the left, old out to the right. */
+:root:active-view-transition-type(article-forward) ::view-transition-old(root) {
   animation: vt-article-out 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
-::view-transition-new(root) {
+:root:active-view-transition-type(article-forward) ::view-transition-new(root) {
   animation: vt-article-in 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+/* Back (leaving an article): the reverse — new in from the right, old out to the left. */
+:root:active-view-transition-type(article-back) ::view-transition-old(root) {
+  animation: vt-article-back-out 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+:root:active-view-transition-type(article-back) ::view-transition-new(root) {
+  animation: vt-article-back-in 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 @keyframes vt-article-in {
   from { transform: translateX(-100%); }
@@ -1042,4 +1050,12 @@ html.fx-off[class] button[aria-current="page"] {
 @keyframes vt-article-out {
   from { transform: translateX(0); }
   to { transform: translateX(100%); }
+}
+@keyframes vt-article-back-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes vt-article-back-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
 }

@@ -79,7 +79,7 @@ function Home() {
         raf = requestAnimationFrame(step);
         return;
       }
-      const n = Math.min(TYPED_TEXT.length, Math.floor(elapsed / 100) + 1);
+      const n = Math.min(TYPED_TEXT.length, Math.floor(elapsed / 70) + 1);
       setTyped(TYPED_TEXT.slice(0, n));
       if (n < TYPED_TEXT.length) raf = requestAnimationFrame(step);
       // stop at end — no repeat
@@ -151,7 +151,7 @@ function Home() {
           >
             وهم التطور
           </h1>
-          <p className="text-base sm:text-lg font-bold text-muted-foreground max-w-xl mx-auto min-h-[1.75rem] whitespace-nowrap overflow-hidden text-ellipsis" aria-label={TYPED_TEXT}>
+          <p className="text-sm sm:text-base font-medium text-muted-foreground max-w-xl mx-auto min-h-[1.75rem] whitespace-nowrap overflow-hidden text-ellipsis" aria-label={TYPED_TEXT}>
             <span>{typed}</span>
             {typed.length > 0 && typed.length < TYPED_TEXT.length && (
               <span className="inline-block w-[2px] h-[1em] align-[-0.15em] mx-1 bg-primary animate-pulse" />
@@ -323,7 +323,7 @@ function Home() {
                     {CAT_LABEL[p.category]}
                   </span>
                 </div>
-                <Link to="/post/$id" params={{ id: p.id }} preload="intent" viewTransition className="block hover:opacity-80 transition active:scale-[0.98]">
+                <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="block hover:opacity-80 transition active:scale-[0.98]">
                   <h3 className="font-bold text-base mb-1.5">{p.title}</h3>
                 </Link>
                 <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
@@ -334,7 +334,7 @@ function Home() {
                     {p.author_name ?? "—"} · {new Date(p.created_at).toLocaleDateString("ar")}
                   </span>
                   <div className="flex items-center gap-2">
-                    <Link to="/post/$id" params={{ id: p.id }} preload="intent" viewTransition className="text-primary font-semibold hover:underline">
+                    <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="text-primary font-semibold hover:underline">
                       اقرأ المزيد ←
                     </Link>
                   </div>

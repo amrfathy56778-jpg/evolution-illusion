@@ -44,7 +44,7 @@ export function RelatedPosts({ postId, category, title }: { postId: string; cate
       <h3 className="text-base font-bold flex items-center gap-2">🔗 مقالات ذات صلة</h3>
       <div className="grid sm:grid-cols-2 gap-3">
         {items.map((p) => (
-          <Link key={p.id} to="/post/$id" params={{ id: p.id }} preload="intent" viewTransition
+          <Link key={p.id} to="/post/$id" params={{ id: p.id }} preload="viewport"
             className="block glass rounded-2xl p-4 hover:bg-white/5 transition active:scale-[0.98]"
             style={{ borderColor: `color-mix(in oklab, ${CAT_COLOR[p.category]} 25%, transparent)` }}>
             <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold mb-1.5"

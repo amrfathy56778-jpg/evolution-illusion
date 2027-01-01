@@ -60,6 +60,18 @@ export const getRouter = () => {
     context: {},
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    // Article slide, direction by route: into a post slides the new page in
+    // from the left; leaving a post slides it back in from the right.
+    // Any other navigation gets no view transition.
+    defaultViewTransition: {
+      types: ({ fromLocation, toLocation }) => {
+        const toPost = toLocation.pathname.startsWith("/post/");
+        const fromPost = fromLocation?.pathname.startsWith("/post/");
+        if (toPost) return ["article-forward"];
+        if (fromPost) return ["article-back"];
+        return false;
+      },
+    },
     defaultErrorComponent: DefaultErrorComponent,
   });
 

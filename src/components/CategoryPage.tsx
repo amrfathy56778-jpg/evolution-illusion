@@ -222,7 +222,7 @@ export default function CategoryPage({ category, title, color, emoji, descriptio
                   onError={(e) => { const img = e.currentTarget; if (img.src !== p.cover_image_url) img.src = p.cover_image_url; }}
                   className="w-full max-h-48 object-cover rounded-xl mb-3 bg-white/5"/>
               )}
-              <Link to="/post/$id" params={{ id: p.id }} preload="intent" viewTransition className="block hover:opacity-80 transition active:scale-[0.98]">
+              <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="block hover:opacity-80 transition active:scale-[0.98]">
                 <h3 className="font-bold mb-1.5">{p.title}</h3>
               </Link>
               {showFullContent ? (
@@ -237,7 +237,7 @@ export default function CategoryPage({ category, title, color, emoji, descriptio
                   {p.author_name ?? "—"} · {new Date(p.created_at).toLocaleDateString("ar")}
                 </div>
                 <div className="flex items-center gap-2">
-                  <Link to="/post/$id" params={{ id: p.id }} preload="intent" viewTransition className="text-primary text-xs font-semibold hover:underline">
+                  <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="text-primary text-xs font-semibold hover:underline">
                     اقرأ ←
                   </Link>
                 </div>

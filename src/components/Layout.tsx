@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { LogIn, LogOut, Home, Sparkles, Dna, Leaf, Microscope, Shield, Sun, Moon, Globe, Check, X, LayoutGrid, BookOpen, RefreshCw, Loader2 } from "lucide-react";
 import AppearanceMenu from "@/components/AppearanceMenu";
 import { loadAppearance } from "@/lib/appearance";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { createPortal } from "react-dom";
@@ -30,6 +30,13 @@ export default function Layout() {
 
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mounted, setMounted] = useState(false);
+  // Logo: fade in only once the image has actually loaded, so it never pops
+  // in small, flashes its glow, or jumps size on first paint.
+  const [logoLoaded, setLogoLoaded] = useState(false);
+  const logoRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    if (logoRef.current?.complete) setLogoLoaded(true);
+  }, []);
   useEffect(() => {
     setTheme(localStorage.getItem("theme") === "light" ? "light" : "dark");
     setMounted(true);
@@ -52,7 +59,7 @@ export default function Layout() {
       <header className="site-header relative z-20">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 group shrink-0">
-            <img src={logo} alt="وهم التطور" className="site-logo h-10 w-auto object-contain" />
+            <img ref={logoRef} src={logo} alt="وهم التطور" width={1137} height={1063} onLoad={() => setLogoLoaded(true)} className={`site-logo h-10 w-auto object-contain transition-opacity duration-300 ${logoLoaded ? "opacity-100" : "opacity-0"}`} />
           </Link>
 
           <div className="flex-1 flex items-center justify-end gap-2 flex-wrap">
