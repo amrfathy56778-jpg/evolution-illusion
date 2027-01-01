@@ -3,7 +3,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { LogIn, LogOut, Home, Sparkles, Dna, Leaf, Microscope, Shield, Sun, Moon, Globe, Check, X, LayoutGrid, BookOpen, RefreshCw, Loader2 } from "lucide-react";
 import AppearanceMenu from "@/components/AppearanceMenu";
 import { loadAppearance } from "@/lib/appearance";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { createPortal } from "react-dom";
@@ -19,7 +19,7 @@ const NAV = [
 ] as const;
 
 export default function Layout() {
-  const { user, isStaff, isOwner, signOut } = useAuth();
+  const { user, isStaff, isOwner, signOut, loading: authLoading } = useAuth();
   const { location } = useRouterState();
   const path = location.pathname;
   // Show categories nav only on home, section pages and posting pages.
@@ -30,13 +30,6 @@ export default function Layout() {
 
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mounted, setMounted] = useState(false);
-  // Logo: fade in only once the image has actually loaded, so it never pops
-  // in small, flashes its glow, or jumps size on first paint.
-  const [logoLoaded, setLogoLoaded] = useState(false);
-  const logoRef = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    if (logoRef.current?.complete) setLogoLoaded(true);
-  }, []);
   useEffect(() => {
     setTheme(localStorage.getItem("theme") === "light" ? "light" : "dark");
     setMounted(true);
@@ -59,7 +52,7 @@ export default function Layout() {
       <header className="site-header relative z-20">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 group shrink-0">
-            <img ref={logoRef} src={logo} alt="وهم التطور" width={1137} height={1063} onLoad={() => setLogoLoaded(true)} className={`site-logo h-10 w-auto object-contain transition-opacity duration-300 ${logoLoaded ? "opacity-100" : "opacity-0"}`} />
+            <img src={logo} alt="وهم التطور" width={1137} height={1063} className="site-logo h-10 w-auto object-contain" />
           </Link>
 
           <div className="flex-1 flex items-center justify-end gap-2 flex-wrap">
@@ -71,14 +64,16 @@ export default function Layout() {
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
             {!minimalHeader && <TranslateButton />}
-            {isStaff && (
+            {!authLoading && isStaff && (
               <Link to="/admin" title={isOwner ? "لوحة المالك" : "لوحة المشرف"}
                 className="liquid-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold">
                 <Shield className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{isOwner ? "لوحة المالك" : "لوحة المشرف"}</span>
               </Link>
             )}
-            {user ? (
+            {authLoading ? (
+              <span className="inline-flex h-9 w-9 rounded-full" aria-hidden="true" />
+            ) : user ? (
               <button onClick={signOut} title="خروج" aria-label="خروج"
                 className="liquid-glass inline-flex items-center justify-center h-9 w-9 rounded-full text-destructive">
                 <LogOut className="h-3.5 w-3.5" />
