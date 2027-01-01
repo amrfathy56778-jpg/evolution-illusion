@@ -334,7 +334,7 @@ function Home() {
                     {p.author_name ?? "—"} · {new Date(p.created_at).toLocaleDateString("ar")}
                   </span>
                   <div className="flex items-center gap-2">
-                    <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="text-primary font-semibold hover:underline">
+                    <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="text-primary font-semibold hover:underline active:opacity-70 transition-opacity">
                       اقرأ المزيد ←
                     </Link>
                   </div>

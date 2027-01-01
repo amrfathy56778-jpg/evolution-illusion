@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
-import { PenLine, Send, CheckCircle2, ShieldCheck, Loader2, AlertTriangle, XCircle } from "lucide-react";
+import { PenLine, Send, CheckCircle2, ShieldCheck, Loader2, AlertTriangle, XCircle, ChevronDown } from "lucide-react";
 import { RichEditor } from "@/components/RichEditor";
 import { AiReport } from "@/components/AiReport";
 import { RephraseButton } from "@/components/RephraseButton";
@@ -36,6 +36,14 @@ function GuestPost() {
   const [anonymous, setAnonymous] = useState(false);
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState<null | { report: string; verdict: string; refs: { n: number; id: string; title: string }[] }>(null);
+  // Mount the heavy TipTap editor only after the first paint: building its
+  // full ProseMirror view on mount blocks the main thread, which is what
+  // made scrolling stutter and frames drop when the publish form appeared.
+  const [editorReady, setEditorReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setEditorReady(true), 100);
+    return () => clearTimeout(t);
+  }, []);
 
   if (isStaff) {
     return (
@@ -157,14 +165,21 @@ function GuestPost() {
               placeholder="بريدك (اختياري — للتواصل فقط، لن يُنشر)" value={form.guest_email} onChange={e=>setForm({...form, guest_email: e.target.value})}/>
           </div>
         )}
-        <select value={form.category} onChange={e=>setForm({...form, category: e.target.value as any})}
-          className="glass-input rounded-xl px-3 py-2.5 text-sm w-full outline-none">
-          {CATEGORIES.map(c => <option key={c.v} value={c.v} className="bg-background">{c.l}</option>)}
-        </select>
+        <div className="relative">
+          <select value={form.category} onChange={e=>setForm({...form, category: e.target.value as any})}
+            className="glass-input rounded-xl px-3 py-2.5 pe-9 text-sm w-full outline-none appearance-none">
+            {CATEGORIES.map(c => <option key={c.v} value={c.v} className="bg-background">{c.l}</option>)}
+          </select>
+          <ChevronDown className="h-4 w-4 absolute end-3 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground" />
+        </div>
         <input className="glass-input rounded-xl px-3 py-2.5 text-sm w-full outline-none focus:ring-2 focus:ring-primary/40"
           placeholder="عنوان المنشور" value={form.title} onChange={e=>setForm({...form, title: e.target.value})}/>
-        <RichEditor value={form.content} onChange={(html)=>setForm({...form, content: html})}
-          placeholder="اكتب محتوى منشورك… يمكنك إضافة صور وفيديوهات من جهازك وروابط وتنسيق النص."/>
+        {editorReady ? (
+          <RichEditor value={form.content} onChange={(html)=>setForm({...form, content: html})}
+            placeholder="اكتب محتوى منشورك… يمكنك إضافة صور وفيديوهات من جهازك وروابط وتنسيق النص."/>
+        ) : (
+          <div className="glass-input rounded-xl px-3 py-2.5 text-sm text-muted-foreground min-h-[180px]">اكتب محتوى منشورك…</div>
+        )}
         <div className="flex justify-end">
           <RephraseButton html={form.content} onRephrased={(html)=>setForm({...form, content: html})}/>
         </div>

@@ -59,7 +59,10 @@ export const getRouter = () => {
     routeTree,
     context: {},
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0,
+    // Preloaded route data stays fresh for 30s, so a post link the user
+    // scrolled past (preload="viewport") opens instantly on tap instead of
+    // re-running its loader and making the slide wait on a network fetch.
+    defaultPreloadStaleTime: 30000,
     // Article slide, direction by route: into a post slides the new page in
     // from the left; leaving a post slides it back in from the right.
     // Any other navigation gets no view transition.
