@@ -228,7 +228,7 @@ function Home() {
           </div>
         </div>
 
-        <div className="relative grid grid-cols-4 divide-x divide-x-reverse divide-white/10 border-t border-white/10">
+        <div className="hero-stats relative grid grid-cols-4 divide-x divide-x-reverse divide-white/10 border-t border-white/10">
         <div className="p-3 sm:p-4 text-center">
           <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-evolution)" }} />
           <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-evolution)" }}>{stats.posts}</div>

@@ -734,10 +734,30 @@ body > .skiptranslate { display: none !important; }
 #hero .hero-card-critic, #hero .hero-card-guest { background: oklch(0.24 0.03 248 / 0.80); box-shadow: none !important; }
 html.light #hero .hero-card-critic, html.light #hero .hero-card-guest { background: oklch(1 0 0 / 0.90); }
 
-/* Day mode: the title shadow is reduced. Button, card and icon glows were removed entirely. */
-html.light #hero h1 { text-shadow: 0 0 12px oklch(0.73 0.19 155 / 0.30), 0 0 4px oklch(0.73 0.19 155 / 0.20) !important; }
-html.light #hero .hero-card-critic .rounded-full { background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-critic) 8%, transparent), color-mix(in oklab, var(--c-critic) 3%, transparent) 75%) !important; }
-html.light #hero .hero-card-guest .rounded-full { background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-guest) 8%, transparent), color-mix(in oklab, var(--c-guest) 3%, transparent) 75%) !important; }
+/* Day mode: light effects are reduced across the page. Button, card and icon
+   glows were removed entirely; the remaining glows are halved again here. */
+html.light #hero h1 { text-shadow: 0 0 6px oklch(0.73 0.19 155 / 0.15), 0 0 2px oklch(0.73 0.19 155 / 0.10) !important; }
+html.light #hero .hero-card-critic .rounded-full { background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-critic) 4%, transparent), color-mix(in oklab, var(--c-critic) 1.5%, transparent) 75%) !important; }
+html.light #hero .hero-card-guest .rounded-full { background: radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-guest) 4%, transparent), color-mix(in oklab, var(--c-guest) 1.5%, transparent) 75%) !important; }
+/* Day mode: the cyan halo on glass surfaces (hero card, header, post cards)
+   and the starfield/glow wash behind the page are halved. */
+html.light.style-d3 .liquid-glass, html.light.style-d3 .glass, html.light.style-d3 .glass-strong, html.light.style-d3 .site-header {
+  box-shadow: 0 0 10px oklch(0.7 0.18 200 / 0.12), inset 0 0 6px oklch(0.7 0.18 220 / 0.08) !important;
+}
+html.light.style-d3 body::before { opacity: 0.35; }
+html.light .glow-emerald { box-shadow: 0 10px 40px -10px oklch(0.78 0.15 195 / 0.25) !important; }
+html.light .glow-warm { box-shadow: 0 10px 40px -10px oklch(0.82 0.16 55 / 0.25) !important; }
+/* Day mode only: one white divider between every pair of the four stats
+   cells (Tailwind divide-x + divide-x-reverse misplaces the border in RTL
+   and drops the divider between the last two cells, so it is done
+   explicitly here). Night mode is untouched and stays exactly as it was. */
+html.light #hero .hero-stats > div + div { border-inline-start: 1px solid rgb(255 255 255 / 0.5); }
+html.light #hero .hero-stats { border-top-color: rgb(255 255 255 / 0.5); }
+/* Dark mode only: the divider between the last two cells ("4 أقسام" and
+   "AI") is missing because Tailwind divide-x drops the border on the last
+   cell in RTL. Restore it at the original faint white/10%, so dark mode
+   keeps its look and only gains the missing divider. */
+html:not(.light) #hero .hero-stats > div + div { border-inline-start: 1px solid rgb(255 255 255 / 0.1); }
 
 /* --- D4 · papyrus / ancient manuscript --- */
 .style-d4 { font-family: "Amiri", "Cairo", "Traditional Arabic", Georgia, serif; }
