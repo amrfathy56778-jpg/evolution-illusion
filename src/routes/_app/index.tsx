@@ -146,47 +146,49 @@ function Home() {
       <section className="grid sm:grid-cols-2 gap-4">
         <Link
           to="/critic"
-          className="glass rounded-3xl p-6 group hover:scale-[1.02] transition-all relative overflow-hidden glow-emerald"
+          className="glass rounded-3xl p-5 sm:p-6 min-h-[220px] flex flex-col justify-between group hover:scale-[1.02] transition-all relative overflow-hidden glow-emerald"
           style={{ borderColor: "color-mix(in oklab, var(--c-critic) 40%, transparent)" }}
         >
           <div className="absolute inset-0 opacity-30 pointer-events-none"
                style={{ background: "radial-gradient(ellipse at top, var(--c-critic), transparent 70%)" }} />
-          <div className="relative space-y-3 text-center">
-            <div className="mx-auto h-14 w-14 rounded-2xl glass-strong grid place-items-center text-2xl">
+          <div className="relative flex items-start justify-between gap-4">
+            <div className="h-14 w-14 rounded-full glass-strong grid place-items-center text-2xl shrink-0"
+                 style={{ border: "1px solid color-mix(in oklab, var(--c-critic) 45%, transparent)" }}>
               🧠
             </div>
-            <h3 className="text-xl font-bold" style={{ color: "var(--c-critic)" }}>
-              ناقد التطور الذكي
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              نقد علمي فوري
-            </p>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold pt-1" style={{ color: "var(--c-critic)" }}>
-              ابدأ النقاش <ArrowLeft className="h-3 w-3" />
-            </span>
+            <ArrowLeft className="h-5 w-5 shrink-0 mt-2" style={{ color: "var(--c-critic)" }} />
+          </div>
+          <div className="relative space-y-2 mt-5 text-right">
+            <p className="text-xs font-bold" style={{ color: "var(--c-critic)" }}>مساعد ذكي</p>
+            <h3 className="text-xl font-bold">ناقد التطور الذكي</h3>
+            <p className="text-sm text-muted-foreground">نقد علمي فوري</p>
           </div>
         </Link>
 
         <Link
           to={isStaff ? "/critique" : "/guest-post"}
-          className="glass rounded-3xl p-6 group hover:scale-[1.02] transition-all relative overflow-hidden glow-warm"
+          className="glass rounded-3xl p-5 sm:p-6 min-h-[220px] flex flex-col justify-between group hover:scale-[1.02] transition-all relative overflow-hidden glow-warm"
           style={{ borderColor: "color-mix(in oklab, var(--c-guest) 40%, transparent)" }}
         >
           <div className="absolute inset-0 opacity-30 pointer-events-none"
                style={{ background: "radial-gradient(ellipse at top, var(--c-guest), transparent 70%)" }} />
-          <div className="relative space-y-3 text-center">
-            <div className="mx-auto h-14 w-14 rounded-2xl glass-strong grid place-items-center text-2xl">
+          <div className="relative flex items-start justify-between gap-4">
+            <div className="h-14 w-14 rounded-full glass-strong grid place-items-center text-2xl shrink-0"
+                 style={{ border: "1px solid color-mix(in oklab, var(--c-guest) 45%, transparent)" }}>
               ✍️
             </div>
-            <h3 className="text-xl font-bold" style={{ color: "var(--c-guest)" }}>
+            <ArrowLeft className="h-5 w-5 shrink-0 mt-2" style={{ color: "var(--c-guest)" }} />
+          </div>
+          <div className="relative space-y-2 mt-5 text-right">
+            <p className="text-xs font-bold" style={{ color: "var(--c-guest)" }}>
+              {isStaff ? "إدارة المحتوى" : "إرسال للمراجعة"}
+            </p>
+            <h3 className="text-xl font-bold">
               {isStaff ? "إضافة منشور" : "النشر كضيف"}
             </h3>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               {isStaff ? "انطلق إلى الأقسام وأضف منشوراً مباشراً" : "أرسل طرحك للمراجعة"}
             </p>
-            <span className="inline-flex items-center gap-1 text-xs font-semibold pt-1" style={{ color: "var(--c-guest)" }}>
-              {isStaff ? "افتح قسم النشر" : "أرسل منشورك"} <ArrowLeft className="h-3 w-3" />
-            </span>
           </div>
         </Link>
       </section>
