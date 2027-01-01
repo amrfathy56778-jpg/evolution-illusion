@@ -22,6 +22,7 @@ export type Database = {
           invited_by: string | null
           used: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -41,15 +42,16 @@ export type Database = {
       ai_index: {
         Row: {
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           generated_at: string | null
           generated_by: string | null
           id: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           generated_at?: string | null
           generated_by?: string | null
           id?: number
@@ -57,7 +59,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           generated_at?: string | null
           generated_by?: string | null
           id?: number
@@ -82,6 +84,7 @@ export type Database = {
           status: Database["public"]["Enums"]["guest_status"]
           title: string
         }
+        ComputedFields: never
         Insert: {
           ai_refs?: Json | null
           ai_report?: string | null
@@ -127,6 +130,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           all_categories?: boolean
           categories?: Database["public"]["Enums"]["post_category"][]
@@ -162,6 +166,7 @@ export type Database = {
           updated_at: string
           views_count: number
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           author_name?: string | null
@@ -195,6 +200,7 @@ export type Database = {
           email: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -216,6 +222,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -235,21 +242,22 @@ export type Database = {
           created_at: string
           id: string
           name: string
-          tokens: Json
+          tokens: NonNullable<Json>
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           name: string
-          tokens: Json
+          tokens: NonNullable<Json>
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
           name?: string
-          tokens?: Json
+          tokens?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []
