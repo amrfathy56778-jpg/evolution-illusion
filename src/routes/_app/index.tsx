@@ -93,7 +93,8 @@ function Home() {
 
   return (
     <div className="space-y-5 sm:space-y-6">
-     <section id="hero" className="relative overflow-hidden rounded-[2rem] glass-strong">
+     <section id="hero" className="relative overflow-hidden rounded-[2rem] glass-strong"
+          style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%), color-mix(in oklab, var(--card) 94%, transparent)" }}>
         <div className="absolute inset-0 pointer-events-none opacity-70" style={{ background: "linear-gradient(135deg, color-mix(in oklab, var(--c-critic) 18%, transparent), transparent 35%, color-mix(in oklab, var(--c-genetics) 12%, transparent) 100%)" }} />
         <div className="relative px-5 pt-9 sm:px-8 sm:pt-10 pb-7 text-center space-y-5">
           <p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-bold tracking-wide text-primary" style={{ background: "oklch(0.6 0.15 200 / 0.20)" }}>
@@ -117,7 +118,7 @@ function Home() {
             <a
               href="#posts-list"
               className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition hover:opacity-90"
-              style={{ background: "linear-gradient(135deg, #00e676, #0ab8b8)", color: "#052e22", boxShadow: "0 0 32px rgba(0, 230, 160, 0.55), 0 0 64px rgba(0, 200, 150, 0.30)" }}
+              style={{ background: "linear-gradient(135deg, #00e676, #0ab8b8)", color: "#052e22", boxShadow: "0 0 24px rgba(0, 230, 160, 0.45), 0 0 48px rgba(0, 200, 150, 0.22)" }}
             >
               <BookOpen className="h-5 w-5 shrink-0" />
               تصفح المقالات
