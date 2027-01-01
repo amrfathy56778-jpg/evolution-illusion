@@ -142,7 +142,7 @@ function Home() {
             ◈ تحليل علمي ◈ نقد منهجي ◈ حقيقة موثقة ◈
           </p>
           <h1
-            className="text-[37px] sm:text-5xl font-black leading-[1.15]"
+            className="text-[40px] sm:text-[54px] font-black leading-[1.15]"
             style={{ color: "oklch(0.73 0.19 155)" }}
           >
             وهم التطور

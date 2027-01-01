@@ -59,7 +59,7 @@ export default function Layout() {
       <header className="site-header relative z-20">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 group shrink-0">
-            <img ref={logoRef} src={logo} alt="وهم التطور" width={1137} height={1063} onLoad={() => setLogoLoaded(true)} className={`site-logo h-10 w-auto object-contain transition-opacity duration-300 ${logoLoaded ? "opacity-100" : "opacity-0"}`} />
+            <img ref={logoRef} src={logo} alt="وهم التطور" width={1137} height={1063} onLoad={() => setLogoLoaded(true)} className={`site-logo h-12 w-auto object-contain transition-opacity duration-300 ${logoLoaded ? "opacity-100" : "opacity-0"}`} />
           </Link>
 
           <div className="flex-1 flex items-center justify-end gap-2 flex-wrap">
