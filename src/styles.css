@@ -1024,6 +1024,11 @@ html.fx-off[class] button[aria-current="page"] {
    RTL forward push, like a native mobile screen: the new page slides in
    from the left and the old page slides out to the right. */
 ::view-transition-group(root) { animation-duration: 0.35s; }
+::view-transition-old(root),
+::view-transition-new(root) {
+  will-change: transform;
+  backface-visibility: hidden;
+}
 ::view-transition-old(root) {
   animation: vt-article-out 0.35s cubic-bezier(0.32, 0.72, 0, 1) both;
 }

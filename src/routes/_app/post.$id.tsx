@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useParams, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { getCachedPost, cachePost, removeCachedPost } from "@/lib/postCache";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Trash2, ArrowRight, Pencil, Save, X, Eye, ImagePlus, ImageOff } from "lucide-react";
@@ -33,6 +34,10 @@ export const Route = createFileRoute("/_app/post/$id")({
   // Server-rendered fetch so crawlers (Google, social previews) get the
   // article's own title/description in the HTML instead of the site-wide default.
   loader: async ({ params }) => {
+    // If the post was already fetched for a list, use it instantly so the
+    // slide starts at once instead of waiting on a network fetch.
+    const cached = getCachedPost(params.id);
+    if (cached) return { post: cached };
     try {
       const { data } = await supabase
         .from("posts")
@@ -141,7 +146,7 @@ function PostPage() {
   const del = async () => {
     if (!confirm("حذف المنشور؟")) return;
     const { error } = await supabase.from("posts").delete().eq("id", id);
-    if (error) toast.error(error.message); else { toast.success("تم الحذف"); history.back(); }
+    if (error) toast.error(error.message); else { removeCachedPost(id); toast.success("تم الحذف"); history.back(); }
   };
 
   const startEdit = () => {
@@ -163,6 +168,7 @@ function PostPage() {
     setBusy(false);
     if (error) { toast.error(error.message); return; }
     toast.success("تم الحفظ");
+    cachePost(data);
     setP(data); setEdit(false);
   };
 

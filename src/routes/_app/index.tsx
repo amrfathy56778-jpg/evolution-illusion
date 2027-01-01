@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
+import { cachePosts } from "@/lib/postCache";
 import { useAuth } from "@/hooks/useAuth";
 import { Sparkles, BookOpen, Users, ArrowLeft, ChevronRight, ChevronLeft, Search, PenLine, FileText, Layers } from "lucide-react";
 import { AISearchButton } from "@/components/AISearchDialog";
@@ -104,10 +105,11 @@ function Home() {
       const to = from + PAGE_SIZE - 1;
       const { data } = await supabase
         .from("posts")
-        .select("id,title,category,created_at,author_name,cover_image_url,content")
+        .select("id,title,category,created_at,author_name,cover_image_url,content,updated_at,views_count")
         .order("created_at", { ascending: false })
         .range(from, to);
       setLatest(data ?? []);
+      cachePosts(data);
     })();
   }, [page]);
 
@@ -121,11 +123,11 @@ function Home() {
       const like = `%${q.replace(/[%_]/g, "")}%`;
       const { data } = await supabase
         .from("posts")
-        .select("id,title,category,created_at,author_name,cover_image_url,content")
+        .select("id,title,category,created_at,author_name,cover_image_url,content,updated_at,views_count")
         .or(`title.ilike.${like},content.ilike.${like}`)
         .order("created_at", { ascending: false })
         .limit(50);
-      if (!cancelled) { setSearchResults(data ?? []); setSearchBusy(false); }
+      if (!cancelled) { setSearchResults(data ?? []); cachePosts(data); setSearchBusy(false); }
     }, 250);
     return () => { cancelled = true; clearTimeout(t); };
   }, [query]);

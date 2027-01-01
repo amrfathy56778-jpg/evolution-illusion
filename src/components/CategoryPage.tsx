@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useLocation } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { cachePosts } from "@/lib/postCache";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Plus, X, ImagePlus, ImageOff, Sparkles, Loader2 } from "lucide-react";
@@ -75,10 +76,11 @@ export default function CategoryPage({ category, title, color, emoji, descriptio
     const to = from + PAGE_SIZE - 1;
     const { data, count } = await supabase
       .from("posts")
-      .select("id,title,category,created_at,author_name,cover_image_url,content", { count: "exact" })
+      .select("id,title,category,created_at,author_name,cover_image_url,content,updated_at,views_count", { count: "exact" })
       .eq("category", category).order("created_at", { ascending: false })
       .range(from, to);
     setPosts(data ?? []);
+    cachePosts(data);
     setTotal(count ?? 0);
   };
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [category, page]);
