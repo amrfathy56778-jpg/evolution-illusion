@@ -169,13 +169,13 @@ export default function CategoryPage({ category, title, color, emoji, descriptio
             {busy ? "جارٍ النشر…" : "نشر"}
           </button>
           <div className="flex gap-2">
-            <input className="glass-input rounded-xl px-3 py-2.5 text-sm flex-1 outline-none" placeholder="العنوان"
+            <input className="glass-input rounded-xl px-3 py-2.5 text-sm flex-1 min-w-0 outline-none" placeholder="العنوان"
               value={t} onChange={e=>setT(e.target.value)} maxLength={200}/>
             <button type="button" onClick={suggestTitle} disabled={titleBusy}
               title="تحديد العنوان الذكي بالذكاء الاصطناعي"
-              className="glass-input rounded-xl px-3 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-white/10 disabled:opacity-50 shrink-0"
+              className="glass-input rounded-full px-3 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-white/10 disabled:opacity-50 shrink-0"
               style={{ color }}>
-              {titleBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin"/> : <Sparkles className="h-3.5 w-3.5"/>}
+              {titleBusy ? <Loader2 className="h-4 w-4 animate-spin"/> : <Sparkles className="h-4 w-4"/>}
               <span className="hidden sm:inline">تحديد العنوان الذكي</span>
             </button>
           </div>
