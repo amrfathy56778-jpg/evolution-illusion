@@ -197,10 +197,10 @@ function CriticPage() {
         <input
           value={input} onChange={(e)=>setInput(e.target.value)} disabled={loading}
           placeholder="اطرح سؤالك أو ادعاءً تطورياً للنقد…"
-          className="flex-1 bg-transparent px-3 py-2 text-sm outline-none"
+          className="flex-1 min-w-0 bg-transparent px-3 py-2 text-sm outline-none"
         />
         <button type="submit" disabled={loading || !input.trim()}
-          className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-40 hover:opacity-90 flex items-center gap-1.5">
+          className="px-4 py-2 rounded-xl bg-primary text-primary-foreground font-bold text-sm disabled:opacity-40 hover:opacity-90 flex items-center gap-1.5 shrink-0 whitespace-nowrap">
           <Send className="h-3.5 w-3.5" /> إرسال
         </button>
       </form>

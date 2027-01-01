@@ -245,16 +245,16 @@ function Home() {
             📌 آخر المنشورات
           </h2>
           <div className="flex items-center gap-2 w-full sm:w-auto">
-            <div className="glass-input flex items-center gap-2 rounded-full px-3 py-1.5 flex-1 sm:w-64">
+            <div className="glass-input flex items-center gap-2 rounded-full px-3 py-1.5 flex-1 min-w-0 sm:w-64">
               <Search className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="بحث في كل المقالات…"
-                className="bg-transparent outline-none text-xs flex-1"
+                className="bg-transparent outline-none text-xs flex-1 min-w-0"
               />
             </div>
-            <AISearchButton className="!px-3 !py-1.5 !text-xs" />
+            <AISearchButton className="!px-3 !py-1.5 !text-xs shrink-0" />
           </div>
         </div>
         {(searchResults ?? latest).length === 0 ? (

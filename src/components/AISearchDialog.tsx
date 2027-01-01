@@ -101,7 +101,7 @@ function AISearchDialog({ onClose }: { onClose: () => void }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="اكتب سؤالك أو موضوعاً للبحث عنه..."
-              className="bg-transparent flex-1 outline-none text-sm"
+              className="bg-transparent flex-1 min-w-0 outline-none text-sm"
             />
             <button
               type="submit"

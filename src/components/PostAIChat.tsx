@@ -171,9 +171,9 @@ function PostAIDialog({ post, onClose }: { post: { id: string; title: string; co
         <form onSubmit={send} className="p-3 border-t border-white/10 flex gap-2">
           <input value={input} onChange={(e) => setInput(e.target.value)} disabled={loading}
             placeholder="اطرح سؤالاً حول المقال…" maxLength={500}
-            className="flex-1 glass-input rounded-full px-4 py-2 text-sm outline-none" />
+            className="flex-1 min-w-0 glass-input rounded-full px-4 py-2 text-sm outline-none" />
           <button type="submit" disabled={loading || !input.trim()}
-            className="rounded-full bg-primary text-primary-foreground px-4 disabled:opacity-50 grid place-items-center">
+            className="rounded-full bg-primary text-primary-foreground px-4 disabled:opacity-50 grid place-items-center shrink-0">
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
           </button>
         </form>

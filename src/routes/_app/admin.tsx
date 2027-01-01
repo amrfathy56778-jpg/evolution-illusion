@@ -231,8 +231,8 @@ function Admin() {
             <h2 className="font-bold flex items-center gap-2"><UserPlus className="h-4 w-4"/> إضافة مشرف</h2>
             <form onSubmit={addInvite} className="glass rounded-2xl p-4 flex gap-2">
               <input type="email" placeholder="بريد جوجل للمشرف الجديد" value={newEmail} onChange={e=>setNewEmail(e.target.value)}
-                className="flex-1 glass-input rounded-xl px-3 py-2 text-sm outline-none"/>
-              <button type="submit" className="px-4 rounded-xl bg-primary text-primary-foreground text-xs font-bold">دعوة</button>
+                className="flex-1 min-w-0 glass-input rounded-xl px-3 py-2 text-sm outline-none"/>
+              <button type="submit" className="px-4 rounded-xl bg-primary text-primary-foreground text-xs font-bold shrink-0 whitespace-nowrap">دعوة</button>
             </form>
             <p className="text-[11px] text-muted-foreground">سيصبح مشرفاً تلقائياً عند تسجيل دخوله بهذا البريد.</p>
 
