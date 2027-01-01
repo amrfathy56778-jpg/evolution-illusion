@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { cachePosts } from "@/lib/postCache";
 import { Eye } from "lucide-react";
 
 const CAT_LABEL: Record<string, string> = {
@@ -20,21 +21,29 @@ export function RelatedPosts({ postId, category, title }: { postId: string; cate
   const [items, setItems] = useState<any[]>([]);
 
   useEffect(() => {
-    (async () => {
-      // simple relevance: same category + word overlap on title
-      // Light query: no full article bodies — title overlap is enough to rank.
-      const { data } = await supabase.from("posts")
-        .select("id,title,category,created_at,views_count,author_name")
-        .eq("category", category as any).neq("id", postId)
-        .order("created_at", { ascending: false }).limit(8);
-      const words = title.split(/\s+/).filter(w => w.length > 2);
-      const scored = (data ?? []).map((p) => ({
-        p,
-        score: words.reduce((s, w) => s + (p.title.includes(w) ? 2 : 0), 0),
-      }));
-      scored.sort((a, b) => b.score - a.score || (b.p.views_count ?? 0) - (a.p.views_count ?? 0));
-      setItems(scored.slice(0, 4).map(s => s.p));
-    })();
+    let cancelled = false;
+    // Start only after the 0.35s slide has finished, so fetching and
+    // rendering the related posts never drops frames in the animation.
+    const t = setTimeout(() => {
+      (async () => {
+        // simple relevance: same category + word overlap on title.
+        // Full fields so a related post opens instantly from the cache.
+        const { data } = await supabase.from("posts")
+          .select("id,title,content,category,author_name,cover_image_url,created_at,updated_at,views_count")
+          .eq("category", category as any).neq("id", postId)
+          .order("created_at", { ascending: false }).limit(8);
+        if (cancelled) return;
+        cachePosts(data);
+        const words = title.split(/\s+/).filter(w => w.length > 2);
+        const scored = (data ?? []).map((p) => ({
+          p,
+          score: words.reduce((s, w) => s + (p.title.includes(w) ? 2 : 0), 0),
+        }));
+        scored.sort((a, b) => b.score - a.score || (b.p.views_count ?? 0) - (a.p.views_count ?? 0));
+        setItems(scored.slice(0, 4).map(s => s.p));
+      })();
+    }, 400);
+    return () => { cancelled = true; clearTimeout(t); };
   }, [postId, category, title]);
 
   if (items.length === 0) return null;

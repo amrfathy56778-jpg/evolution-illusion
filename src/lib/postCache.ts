@@ -8,6 +8,12 @@ export function cachePosts(posts: any[] | null | undefined) {
   if (!posts) return;
   for (const p of posts) {
     if (p?.id) cache.set(String(p.id), p);
+    // Pre-decode the cover so opening the post does not pay the image
+    // decode cost while the slide animation is running.
+    if (p?.cover_image_url) {
+      const img = new Image();
+      img.src = p.cover_image_url;
+    }
   }
 }
 

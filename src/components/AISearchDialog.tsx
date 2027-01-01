@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getSiteLang } from "@/lib/lang";
 import { stripStars } from "@/lib/aiText";
 import { usePostIndex, linkifyAi } from "@/lib/aiLinks";
+import { cachePosts } from "@/lib/postCache";
 export { getSiteLang } from "@/lib/lang";
 
 type Result = { id: string; title: string; reason?: string };
@@ -70,7 +71,15 @@ function AISearchDialog({ onClose }: { onClose: () => void }) {
       if (fErr) throw fErr;
       if ((data as any)?.error) throw new Error((data as any).error);
       setAnswer((data as any)?.answer ?? "");
-      setResults(((data as any)?.results ?? []) as Result[]);
+      const found = ((data as any)?.results ?? []) as Result[];
+      setResults(found);
+      // Cache the full posts behind the results so opening one is instant.
+      if (found.length > 0) {
+        const { data: full } = await supabase.from("posts")
+          .select("id,title,content,category,author_name,cover_image_url,created_at,updated_at,views_count")
+          .in("id", found.map((r) => r.id));
+        cachePosts(full);
+      }
     } catch (err: any) {
       setError(err?.message ?? "حدث خطأ أثناء البحث");
     } finally {

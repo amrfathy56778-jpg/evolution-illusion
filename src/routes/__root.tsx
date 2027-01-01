@@ -122,6 +122,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="ar" dir="rtl">
       <head>
         <script dangerouslySetInnerHTML={{ __html: antiFouc }} />
+        {/* Hero title font (Noto Sans Arabic 900, arabic subset): preload so
+            "وهم التطور" renders in its real font from the first paint. */}
+        <link
+          rel="preload"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+          href="https://fonts.gstatic.com/s/notosansarabic/v33/nwpxtLGrOAZMl5nJ_wfgRg3DrWFZWsnVBJ_sS6tlqHHFlhQ5l3sQWIHPqzCfYWufuXqANwHKi25X.woff2"
+        />
         <HeadContent />
       </head>
       <body>
