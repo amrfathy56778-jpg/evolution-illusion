@@ -19,7 +19,7 @@ const NAV = [
 ] as const;
 
 export default function Layout() {
-  const { user, isStaff, isOwner, signOut, loading: authLoading } = useAuth();
+  const { user, isStaff, isOwner, signOut } = useAuth();
   const { location } = useRouterState();
   const path = location.pathname;
   // Show categories nav only on home, section pages and posting pages.
@@ -64,16 +64,14 @@ export default function Layout() {
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
             {!minimalHeader && <TranslateButton />}
-            {!authLoading && isStaff && (
+            {isStaff && (
               <Link to="/admin" title={isOwner ? "لوحة المالك" : "لوحة المشرف"}
                 className="liquid-glass inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold">
                 <Shield className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{isOwner ? "لوحة المالك" : "لوحة المشرف"}</span>
               </Link>
             )}
-            {authLoading ? (
-              <span className="inline-flex h-9 w-9 rounded-full" aria-hidden="true" />
-            ) : user ? (
+            {user ? (
               <button onClick={signOut} title="خروج" aria-label="خروج"
                 className="liquid-glass inline-flex items-center justify-center h-9 w-9 rounded-full text-destructive">
                 <LogOut className="h-3.5 w-3.5" />
