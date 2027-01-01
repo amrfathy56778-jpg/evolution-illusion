@@ -22,14 +22,15 @@ export function RelatedPosts({ postId, category, title }: { postId: string; cate
   useEffect(() => {
     (async () => {
       // simple relevance: same category + word overlap on title
+      // Light query: no full article bodies — title overlap is enough to rank.
       const { data } = await supabase.from("posts")
-        .select("id,title,category,created_at,views_count,author_name,content")
+        .select("id,title,category,created_at,views_count,author_name")
         .eq("category", category as any).neq("id", postId)
-        .order("created_at", { ascending: false }).limit(20);
+        .order("created_at", { ascending: false }).limit(8);
       const words = title.split(/\s+/).filter(w => w.length > 2);
       const scored = (data ?? []).map((p) => ({
         p,
-        score: words.reduce((s, w) => s + (p.title.includes(w) ? 2 : 0) + (p.content?.includes(w) ? 1 : 0), 0),
+        score: words.reduce((s, w) => s + (p.title.includes(w) ? 2 : 0), 0),
       }));
       scored.sort((a, b) => b.score - a.score || (b.p.views_count ?? 0) - (a.p.views_count ?? 0));
       setItems(scored.slice(0, 4).map(s => s.p));
@@ -43,7 +44,7 @@ export function RelatedPosts({ postId, category, title }: { postId: string; cate
       <h3 className="text-base font-bold flex items-center gap-2">🔗 مقالات ذات صلة</h3>
       <div className="grid sm:grid-cols-2 gap-3">
         {items.map((p) => (
-          <Link key={p.id} to="/post/$id" params={{ id: p.id }}
+          <Link key={p.id} to="/post/$id" params={{ id: p.id }} preload="intent"
             className="block glass rounded-2xl p-4 hover:bg-white/5 transition"
             style={{ borderColor: `color-mix(in oklab, ${CAT_COLOR[p.category]} 25%, transparent)` }}>
             <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold mb-1.5"

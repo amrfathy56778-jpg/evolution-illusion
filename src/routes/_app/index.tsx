@@ -32,6 +32,20 @@ const CAT_COLOR: Record<string, string> = {
   genetics: "var(--c-genetics)",
   creation_marvels: "var(--c-creation)",
 };
+// Strip HTML tags and decode entities so post excerpts never show raw markup.
+function plainText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 
 const PAGE_SIZE = 8;
 
@@ -154,7 +168,7 @@ function Home() {
             </div>
             <div className="pt-4 mt-auto">
               <p className="text-[13px] sm:text-sm font-bold" style={{ color: "var(--c-critic)" }}>مساعد ذكي</p>
-              <h3 className="text-[17px] sm:text-2xl font-black leading-snug whitespace-nowrap">ناقد التطور الذكي</h3>
+              <h3 className="text-[15px] sm:text-xl font-black leading-snug whitespace-nowrap">ناقد التطور الذكي</h3>
               <p className="text-xs text-muted-foreground mt-1">نقد علمي فوري بالذكاء</p>
             </div>
           </div>
@@ -177,7 +191,7 @@ function Home() {
             </div>
             <div className="pt-4 mt-auto">
               <p className="text-[13px] sm:text-sm font-bold" style={{ color: "var(--c-guest)" }}>{isStaff ? "إدارة المحتوى" : "شارك بطرحك"}</p>
-              <h3 className="text-[17px] sm:text-2xl font-black leading-snug whitespace-nowrap">{isStaff ? "إضافة منشور" : "النشر كضيف"}</h3>
+              <h3 className="text-[15px] sm:text-xl font-black leading-snug whitespace-nowrap">{isStaff ? "إضافة منشور" : "النشر كضيف"}</h3>
               <p className="text-xs text-muted-foreground mt-1">{isStaff ? "انشر مقالاً جديداً بالأقسام" : "أرسل طرحك للمراجعة"}</p>
             </div>
           </div>
@@ -280,18 +294,18 @@ function Home() {
                     {CAT_LABEL[p.category]}
                   </span>
                 </div>
-                <Link to="/post/$id" params={{ id: p.id }} className="block hover:opacity-80 transition">
+                <Link to="/post/$id" params={{ id: p.id }} preload="intent" className="block hover:opacity-80 transition">
                   <h3 className="font-bold text-base mb-1.5">{p.title}</h3>
                 </Link>
                 <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
-                  {p.content.slice(0, 200)}...
+                  {plainText(p.content).slice(0, 200)}...
                 </p>
                 <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/10 text-[11px]">
                   <span className="text-muted-foreground">
                     {p.author_name ?? "—"} · {new Date(p.created_at).toLocaleDateString("ar")}
                   </span>
                   <div className="flex items-center gap-2">
-                    <Link to="/post/$id" params={{ id: p.id }} className="text-primary font-semibold hover:underline">
+                    <Link to="/post/$id" params={{ id: p.id }} preload="intent" className="text-primary font-semibold hover:underline">
                       اقرأ المزيد ←
                     </Link>
                   </div>

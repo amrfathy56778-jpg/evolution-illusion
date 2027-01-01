@@ -139,6 +139,7 @@ function AISearchDialog({ onClose }: { onClose: () => void }) {
                   key={r.id}
                   to="/post/$id"
                   params={{ id: r.id }}
+                  preload="intent"
                   onClick={onClose}
                   className="block glass rounded-2xl p-3.5 hover:bg-white/5 transition"
                 >

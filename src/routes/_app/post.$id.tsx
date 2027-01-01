@@ -28,13 +28,15 @@ function plainText(html: string): string {
 export const Route = createFileRoute("/_app/post/$id")({
   staticData: { sitemap: true },
   component: PostPage,
+  // Shown instantly on click while the loader fetches, so the tap never feels dead.
+  pendingComponent: () => <div className="glass rounded-2xl p-8 text-center text-muted-foreground">جارٍ فتح المقال…</div>,
   // Server-rendered fetch so crawlers (Google, social previews) get the
   // article's own title/description in the HTML instead of the site-wide default.
   loader: async ({ params }) => {
     try {
       const { data } = await supabase
         .from("posts")
-        .select("id, title, content, category, author_name, cover_image_url, created_at, updated_at")
+        .select("id, title, content, category, author_name, cover_image_url, created_at, updated_at, views_count")
         .eq("id", params.id)
         .maybeSingle();
       return { post: data ?? null };
@@ -115,11 +117,13 @@ function PostPage() {
   const coverRef = useRef<HTMLInputElement>(null);
   const viewedRef = useRef(false);
 
+  // The loader already fetched the post; re-fetch only if it came back empty.
   useEffect(() => {
+    if (initialPost) return;
     supabase.from("posts").select("*").eq("id", id).maybeSingle().then(({ data }) => {
       if (!data) setNf(true); else setP(data);
     });
-  }, [id]);
+  }, [id, initialPost]);
 
   // Increment view count once per session/post. Optimistically bump the local
   // counter so the user sees the change immediately even though the RPC is async.
