@@ -72,7 +72,7 @@ function Home() {
     const tick = () => {
       i++;
       setTyped(TYPED_TEXT.slice(0, i));
-      if (i < TYPED_TEXT.length) timeout = setTimeout(tick, 70);
+      if (i < TYPED_TEXT.length) timeout = setTimeout(tick, 100);
       // stop at end — no repeat
     };
     timeout = setTimeout(tick, 500);
