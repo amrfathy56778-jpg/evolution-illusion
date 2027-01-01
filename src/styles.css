@@ -849,27 +849,15 @@ html:not(.light) #hero .hero-stats > div + div { border-inline-start: 1px solid 
 /* ================================================================
    Pagination active state — ensure the current page is unmistakable
    ================================================================ */
-/* Active page: ring + digit glow brighter than the rest. */
+/* Active page: solid fill in the theme colour, no glow. */
 .pagination-active,
 button[aria-current="page"] {
-  background: transparent !important;
-  color: #fff !important;
-  border: 2px solid #fff !important;
-  box-shadow: 0 0 12px color-mix(in oklab, #fff 70%, transparent),
-              0 0 22px color-mix(in oklab, #fff 45%, transparent),
-              inset 0 0 8px color-mix(in oklab, #fff 35%, transparent) !important;
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 2px solid var(--primary) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
   font-weight: 900 !important;
-  transform: scale(1.06);
-  text-shadow: 0 0 16px #fff, 0 0 30px color-mix(in oklab, #fff 80%, transparent),
-               0 0 5px color-mix(in oklab, #fff 95%, transparent) !important;
-}
-.light .pagination-active,
-.light button[aria-current="page"] {
-  color: #0f172a !important;
-  border-color: #0f172a !important;
-  box-shadow: 0 0 12px color-mix(in oklab, #0f172a 60%, transparent),
-              0 0 22px color-mix(in oklab, #0f172a 35%, transparent) !important;
-  text-shadow: 0 0 12px color-mix(in oklab, #0f172a 50%, transparent) !important;
 }
 
 /* Non-active page buttons: glow so they stay legible on any background */
@@ -892,12 +880,6 @@ nav [aria-label="pagination"] .liquid-glass:not(.pagination-active):not([aria-cu
 .fx-off .pagination-glow {
   text-shadow: none !important;
   border: 1.5px solid var(--primary) !important;
-  color: var(--primary) !important;
-}
-.fx-off .pagination-active,
-.fx-off button[aria-current="page"] {
-  text-shadow: none !important;
-  border: 2px solid var(--primary) !important;
   color: var(--primary) !important;
 }
 
@@ -950,7 +932,6 @@ nav [aria-label="pagination"] .liquid-glass:not(.pagination-active):not([aria-cu
   from { opacity: 0; transform: perspective(1200px) rotateY(14deg) translateX(6%); }
   to { opacity: 1; transform: none; }
 }
-.page-num-active { text-shadow: 0 0 10px currentColor; }
 
 /* ============ Editor toolbar (lightweight) ============ */
 .rt-pop {
@@ -971,41 +952,21 @@ html[class] .pagination-active,
 html[class] button[aria-current="page"],
 html[class] .liquid-glass.pagination-active,
 html[class] .liquid-glass[aria-current="page"] {
-  background: transparent !important;
-  color: #fff !important;
-  border: 2px solid #fff !important;
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 2px solid var(--primary) !important;
   border-radius: 9999px !important;
-  box-shadow: 0 0 12px color-mix(in oklab, #fff 70%, transparent),
-              0 0 22px color-mix(in oklab, #fff 45%, transparent),
-              inset 0 0 8px color-mix(in oklab, #fff 35%, transparent) !important;
+  box-shadow: none !important;
   font-weight: 900 !important;
-  text-shadow: 0 0 16px #fff,
-               0 0 30px color-mix(in oklab, #fff 80%, transparent) !important;
+  text-shadow: none !important;
 }
-html.light[class] .pagination-active,
-html.light[class] button[aria-current="page"],
-html.light[class] .liquid-glass.pagination-active,
-html.light[class] .liquid-glass[aria-current="page"] {
-  color: #0f172a !important;
-  border-color: #0f172a !important;
-  box-shadow: 0 0 12px color-mix(in oklab, #0f172a 60%, transparent),
-              0 0 22px color-mix(in oklab, #0f172a 35%, transparent) !important;
-  text-shadow: 0 0 12px color-mix(in oklab, #0f172a 50%, transparent) !important;
-}
+
 /* Non-active pages keep the site primary color in every design */
 html[class] nav [aria-label="pagination"] .liquid-glass:not(.pagination-active):not([aria-current="page"]),
 html[class] .liquid-glass.page-num:not(.pagination-active):not([aria-current="page"]),
 html[class] .pagination-glow:not(.pagination-active):not([aria-current="page"]) {
   border-color: color-mix(in oklab, var(--primary) 55%, transparent) !important;
   box-shadow: none !important;
-}
-/* Visual-effects OFF: keep it clear without glow, in every design */
-html.fx-off[class] .pagination-active,
-html.fx-off[class] button[aria-current="page"] {
-  border: 2px solid var(--primary) !important;
-  color: var(--primary) !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
 }
 
 /* ============== Elegant, truly centered toasts ============== */
