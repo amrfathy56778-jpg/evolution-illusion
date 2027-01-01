@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { cachePosts } from "@/lib/postCache";
+import { thumb } from "@/lib/img";
 import { useAuth } from "@/hooks/useAuth";
 import { Sparkles, BookOpen, Users, ArrowLeft, ChevronRight, ChevronLeft, Search, PenLine, FileText, Layers } from "lucide-react";
 import { AISearchButton } from "@/components/AISearchDialog";
@@ -302,7 +303,28 @@ function Home() {
           <div className="space-y-3">
             {(searchResults ?? latest).map((p, idx) => (
               <article key={p.id} style={{ animationDelay: `${idx * 60}ms` }}
-                className="glass rounded-2xl p-5 hover:bg-white/5 transition animate-pop-in">
+                className="glass rounded-2xl overflow-hidden hover:bg-white/5 transition animate-pop-in">
+                {p.cover_image_url ? (
+                  <img src={thumb(p.cover_image_url, 800)} alt={p.title} loading="lazy" decoding="async"
+                    width={800} height={320}
+                    onError={(e) => { const img = e.currentTarget; if (img.src !== p.cover_image_url) img.src = p.cover_image_url; }}
+                    className="w-full h-44 object-cover bg-white/5"/>
+                ) : (
+                  <div className="relative flex flex-col items-center justify-center gap-1.5 h-44 overflow-hidden"
+                    style={{ background: `linear-gradient(135deg, color-mix(in oklab, ${CAT_COLOR[p.category]} 16%, var(--card)), color-mix(in oklab, ${CAT_COLOR[p.category]} 8%, var(--card)) 60%, color-mix(in oklab, ${CAT_COLOR[p.category]} 14%, var(--card)))` }}>
+                    <div className="absolute inset-0 pointer-events-none" style={{
+                      backgroundImage: `radial-gradient(circle, color-mix(in oklab, ${CAT_COLOR[p.category]} 30%, transparent) 1.2px, transparent 1.2px)`,
+                      backgroundSize: "16px 16px",
+                    }} />
+                    <div className="relative h-14 w-14 rounded-full grid place-items-center border shadow-sm"
+                      style={{ background: "var(--card)", borderColor: `color-mix(in oklab, ${CAT_COLOR[p.category]} 30%, transparent)`, color: CAT_COLOR[p.category] }}>
+                      <BookOpen className="h-6 w-6" />
+                    </div>
+                    <div className="relative text-base font-extrabold" style={{ color: CAT_COLOR[p.category] }}>{CAT_LABEL[p.category]}</div>
+                    <div className="relative text-xs text-muted-foreground">وهم التطور · مقال علمي</div>
+                  </div>
+                )}
+                <div className="p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold"
@@ -316,9 +338,9 @@ function Home() {
                   </span>
                 </div>
                 <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="block hover:opacity-80 transition active:scale-[0.98]">
-                  <h3 className="font-bold text-base mb-1.5">{p.title}</h3>
+                  <h3 className="font-black text-lg mb-1.5">{p.title}</h3>
                 </Link>
-                <p className="text-xs text-muted-foreground line-clamp-3 leading-relaxed">
+                <p className="text-xs font-medium text-muted-foreground line-clamp-3 leading-relaxed">
                   {plainText(p.content).slice(0, 200)}...
                 </p>
                 <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/10 text-[11px]">
@@ -330,6 +352,7 @@ function Home() {
                       اقرأ المزيد ←
                     </Link>
                   </div>
+                </div>
                 </div>
               </article>
             ))}
