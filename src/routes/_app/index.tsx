@@ -62,6 +62,23 @@ function Home() {
   const [searchResults, setSearchResults] = useState<any[] | null>(null);
   const [searchBusy, setSearchBusy] = useState(false);
 
+  // Typing animation for the slogan: writes the phrase, then stops (no repeat).
+  const TYPED_TEXT = "الدفاع عن الحقيقة في مواجهة الأوهام";
+  const [typed, setTyped] = useState("");
+
+  useEffect(() => {
+    let i = 0;
+    let timeout: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      i++;
+      setTyped(TYPED_TEXT.slice(0, i));
+      if (i < TYPED_TEXT.length) timeout = setTimeout(tick, 70);
+      // stop at end — no repeat
+    };
+    timeout = setTimeout(tick, 500);
+    return () => clearTimeout(timeout);
+  }, []);
+
   useEffect(() => {
     (async () => {
       const [{ count: postsCount }, { count: supervisors }] = await Promise.all([
@@ -124,8 +141,11 @@ function Home() {
           >
             وهم التطور
           </h1>
-          <p className="text-base sm:text-lg font-bold text-muted-foreground max-w-xl mx-auto">
-            الدفاع عن الحقيقة في مواجهة الأوهام
+          <p className="text-base sm:text-lg font-bold text-muted-foreground max-w-xl mx-auto min-h-[1.75rem] whitespace-nowrap overflow-hidden text-ellipsis" aria-label={TYPED_TEXT}>
+            <span>{typed}</span>
+            {typed.length < TYPED_TEXT.length && (
+              <span className="inline-block w-[2px] h-[1em] align-[-0.15em] mx-1 bg-primary animate-pulse" />
+            )}
           </p>
           <p className="text-xs text-muted-foreground/80">لا تنسونا من صالح دعائكم</p>
           <div className="flex gap-2 justify-center pt-1 w-full max-w-[275px] mx-auto">
