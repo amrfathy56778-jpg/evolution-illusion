@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { Sparkles, BookOpen, Users, MessageCircle, ArrowLeft, ChevronRight, ChevronLeft, Search } from "lucide-react";
+import { Sparkles, BookOpen, Users, ArrowLeft, ChevronRight, ChevronLeft, Search, PenLine, FileText, Layers } from "lucide-react";
 import { AISearchButton } from "@/components/AISearchDialog";
 
 export const Route = createFileRoute("/_app/")({
@@ -47,21 +47,6 @@ function Home() {
   const [query, setQuery] = useState("");
   const [searchResults, setSearchResults] = useState<any[] | null>(null);
   const [searchBusy, setSearchBusy] = useState(false);
-  const TYPED_TEXT = "الدفاع عن الحقيقة في مواجهة الأوهام";
-  const [typed, setTyped] = useState("");
-
-  useEffect(() => {
-    let i = 0;
-    let timeout: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      i++;
-      setTyped(TYPED_TEXT.slice(0, i));
-      if (i < TYPED_TEXT.length) timeout = setTimeout(tick, 70);
-      // stop at end — no repeat
-    };
-    timeout = setTimeout(tick, 500);
-    return () => clearTimeout(timeout);
-  }, []);
 
   useEffect(() => {
     (async () => {
@@ -107,90 +92,120 @@ function Home() {
   }, [query]);
 
   return (
-    <div className="space-y-8">
-     <section id="hero" className="relative overflow-hidden rounded-[2rem] glass-strong px-5 py-8 sm:px-8 sm:py-10 text-center space-y-5">
+    <div className="space-y-5 sm:space-y-6">
+     <section id="hero" className="relative overflow-hidden rounded-[2rem] glass-strong">
         <div className="absolute inset-0 pointer-events-none opacity-70" style={{ background: "linear-gradient(135deg, color-mix(in oklab, var(--c-critic) 18%, transparent), transparent 35%, color-mix(in oklab, var(--c-genetics) 12%, transparent) 100%)" }} />
-        <div className="relative space-y-4">
-          <p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-bold tracking-wide text-primary">
+        <div className="relative px-5 pt-9 sm:px-8 sm:pt-10 pb-7 text-center space-y-5">
+          <p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-bold tracking-wide text-primary" style={{ background: "oklch(0.6 0.15 200 / 0.20)" }}>
             ◈ تحليل علمي ◈ نقد منهجي ◈ حقيقة موثقة ◈
           </p>
           <h1
-            className="text-5xl sm:text-6xl font-black leading-tight"
+            className="text-[37px] sm:text-5xl font-black leading-[1.15]"
             style={{
-              color: "oklch(0.62 0.19 152)",
-              textShadow: "0 0 22px oklch(0.62 0.19 152 / 0.55), 0 0 8px oklch(0.62 0.19 152 / 0.4)",
+              fontFamily: '"Noto Sans Arabic", "Cairo", sans-serif',
+              color: "oklch(0.73 0.19 155)",
+              textShadow: "0 0 22px oklch(0.73 0.19 155 / 0.55), 0 0 8px oklch(0.73 0.19 155 / 0.4)",
             }}
           >
             وهم التطور
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto min-h-[1.75rem] whitespace-nowrap overflow-hidden text-ellipsis" aria-label={TYPED_TEXT}>
-            <span>{typed}</span>
-            {typed.length < TYPED_TEXT.length && (
-              <span className="inline-block w-[2px] h-[1em] align-[-0.15em] mx-1 bg-primary animate-pulse" />
-            )}
+          <p className="text-base sm:text-lg font-bold text-muted-foreground max-w-xl mx-auto">
+            الدفاع عن الحقيقة في مواجهة الأوهام
           </p>
           <p className="text-xs text-muted-foreground/80">لا تنسونا من صالح دعائكم</p>
-          <div className="mx-auto h-[2px] w-40 rounded-full" style={{ background: "linear-gradient(90deg, transparent, var(--primary), transparent)", boxShadow: "0 0 18px var(--primary)" }} />
+          <div className="flex gap-2 justify-center pt-1 w-full max-w-[275px] mx-auto">
+            <a
+              href="#posts-list"
+              className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition hover:opacity-90"
+              style={{ background: "linear-gradient(135deg, #00e676, #0ab8b8)", color: "#052e22", boxShadow: "0 0 32px rgba(0, 230, 160, 0.55), 0 0 64px rgba(0, 200, 150, 0.30)" }}
+            >
+              <BookOpen className="h-5 w-5 shrink-0" />
+              تصفح المقالات
+            </a>
+            <AISearchButton variant="outline" className="flex-1 justify-center px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap">
+              <Sparkles className="h-5 w-5 shrink-0" />
+              بحث ذكي
+            </AISearchButton>
+          </div>
         </div>
-      </section>
 
-      {/* Stats */}
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <StatCard value={stats.posts} label="منشور" icon={BookOpen} color="var(--c-evolution)" />
-        <StatCard value={stats.supervisors} label="مشرفين مختصين" icon={Users} color="var(--c-genetics)" />
-        <StatCard value={stats.categories} label="أقسام" icon={Sparkles} color="var(--c-creation)" />
-        <StatCard value="AI" label="نقاشات  ذكية" icon={MessageCircle} color="var(--c-critic)" />
-      </section>
-
-      {/* Two main CTAs side by side */}
-      <section className="grid sm:grid-cols-2 gap-4">
+        <div className="relative px-3 sm:px-5 pb-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
         <Link
           to="/critic"
-          className="glass rounded-3xl p-5 sm:p-6 min-h-[220px] flex flex-col justify-between group hover:scale-[1.02] transition-all relative overflow-hidden glow-emerald"
-          style={{ borderColor: "color-mix(in oklab, var(--c-critic) 40%, transparent)" }}
+          className="glass hero-card-critic rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-all relative overflow-hidden"
+          style={{ borderColor: "color-mix(in oklab, var(--c-critic) 45%, transparent)" }}
         >
-          <div className="absolute inset-0 opacity-30 pointer-events-none"
-               style={{ background: "radial-gradient(ellipse at top, var(--c-critic), transparent 70%)" }} />
-          <div className="relative flex items-start justify-between gap-4">
-            <div className="h-14 w-14 rounded-full glass-strong grid place-items-center text-2xl shrink-0"
-                 style={{ border: "1px solid color-mix(in oklab, var(--c-critic) 45%, transparent)" }}>
-              🧠
+          <div className="absolute inset-0 opacity-[0.18] pointer-events-none"
+               style={{ background: "radial-gradient(ellipse 95% 90% at 82% 0%, var(--c-critic), transparent 70%)" }} />
+          <div className="relative flex flex-col h-full min-h-[120px] sm:min-h-[140px] text-right">
+            <div className="flex items-start justify-between">
+              <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-full grid place-items-center border"
+                   style={{ borderColor: "color-mix(in oklab, var(--c-critic) 60%, transparent)", background: "radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-critic) 25%, transparent), color-mix(in oklab, var(--c-critic) 8%, transparent) 75%)", color: "var(--c-critic)", boxShadow: "0 0 14px color-mix(in oklab, var(--c-critic) 30%, transparent), inset 0 0 10px color-mix(in oklab, var(--c-critic) 18%, transparent)" }}>
+                <svg className="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ filter: "drop-shadow(0 0 5px color-mix(in oklab, var(--c-critic) 70%, transparent))" }}>
+                  <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+                  <path d="M12 8h8" />
+                  <path d="M12 13h4" />
+                  <path d="M12 18h6" />
+                </svg>
+              </div>
+              <ArrowLeft className="h-5 w-5 mt-2.5" style={{ color: "var(--c-critic)" }} />
             </div>
-            <ArrowLeft className="h-5 w-5 shrink-0 mt-2" style={{ color: "var(--c-critic)" }} />
-          </div>
-          <div className="relative space-y-2 mt-5 text-right">
-            <p className="text-xs font-bold" style={{ color: "var(--c-critic)" }}>مساعد ذكي</p>
-            <h3 className="text-xl font-bold">ناقد التطور الذكي</h3>
-            <p className="text-sm text-muted-foreground">نقد علمي فوري</p>
+            <div className="pt-4 mt-auto">
+              <p className="text-[13px] sm:text-sm font-bold" style={{ color: "var(--c-critic)" }}>مساعد ذكي</p>
+              <h3 className="text-[17px] sm:text-2xl font-black leading-snug whitespace-nowrap">ناقد التطور الذكي</h3>
+              <p className="text-xs text-muted-foreground mt-1">نقد علمي فوري بالذكاء</p>
+            </div>
           </div>
         </Link>
 
         <Link
           to={isStaff ? "/critique" : "/guest-post"}
-          className="glass rounded-3xl p-5 sm:p-6 min-h-[220px] flex flex-col justify-between group hover:scale-[1.02] transition-all relative overflow-hidden glow-warm"
-          style={{ borderColor: "color-mix(in oklab, var(--c-guest) 40%, transparent)" }}
+          className="glass hero-card-guest rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-all relative overflow-hidden"
+          style={{ borderColor: "color-mix(in oklab, var(--c-guest) 45%, transparent)" }}
         >
-          <div className="absolute inset-0 opacity-30 pointer-events-none"
-               style={{ background: "radial-gradient(ellipse at top, var(--c-guest), transparent 70%)" }} />
-          <div className="relative flex items-start justify-between gap-4">
-            <div className="h-14 w-14 rounded-full glass-strong grid place-items-center text-2xl shrink-0"
-                 style={{ border: "1px solid color-mix(in oklab, var(--c-guest) 45%, transparent)" }}>
-              ✍️
+          <div className="absolute inset-0 opacity-[0.18] pointer-events-none"
+               style={{ background: "radial-gradient(ellipse 95% 90% at 82% 0%, var(--c-guest), transparent 70%)" }} />
+          <div className="relative flex flex-col h-full min-h-[120px] sm:min-h-[140px] text-right">
+            <div className="flex items-start justify-between">
+              <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-full grid place-items-center border"
+                   style={{ borderColor: "color-mix(in oklab, var(--c-guest) 60%, transparent)", background: "radial-gradient(circle at 50% 45%, color-mix(in oklab, var(--c-guest) 25%, transparent), color-mix(in oklab, var(--c-guest) 8%, transparent) 75%)", color: "var(--c-guest)", boxShadow: "0 0 14px color-mix(in oklab, var(--c-guest) 30%, transparent), inset 0 0 10px color-mix(in oklab, var(--c-guest) 18%, transparent)" }}>
+                <PenLine className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} style={{ filter: "drop-shadow(0 0 5px color-mix(in oklab, var(--c-guest) 70%, transparent))" }} />
+              </div>
+              <ArrowLeft className="h-5 w-5 mt-2.5" style={{ color: "var(--c-guest)" }} />
             </div>
-            <ArrowLeft className="h-5 w-5 shrink-0 mt-2" style={{ color: "var(--c-guest)" }} />
-          </div>
-          <div className="relative space-y-2 mt-5 text-right">
-            <p className="text-xs font-bold" style={{ color: "var(--c-guest)" }}>
-              {isStaff ? "إدارة المحتوى" : "إرسال للمراجعة"}
-            </p>
-            <h3 className="text-xl font-bold">
-              {isStaff ? "إضافة منشور" : "النشر كضيف"}
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {isStaff ? "انطلق إلى الأقسام وأضف منشوراً مباشراً" : "أرسل طرحك للمراجعة"}
-            </p>
+            <div className="pt-4 mt-auto">
+              <p className="text-[13px] sm:text-sm font-bold" style={{ color: "var(--c-guest)" }}>{isStaff ? "إدارة المحتوى" : "شارك بطرحك"}</p>
+              <h3 className="text-[17px] sm:text-2xl font-black leading-snug whitespace-nowrap">{isStaff ? "إضافة منشور" : "النشر كضيف"}</h3>
+              <p className="text-xs text-muted-foreground mt-1">{isStaff ? "انشر مقالاً جديداً بالأقسام" : "أرسل طرحك للمراجعة"}</p>
+            </div>
           </div>
         </Link>
+          </div>
+        </div>
+
+        <div className="relative grid grid-cols-4 divide-x divide-x-reverse divide-white/10 border-t border-white/10">
+        <div className="p-4 sm:p-5 text-center">
+          <FileText className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-evolution)" }} />
+          <div className="text-xl sm:text-2xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-evolution)" }}>{stats.posts}</div>
+          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">منشور</div>
+        </div>
+        <div className="p-4 sm:p-5 text-center">
+          <Users className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-genetics)" }} />
+          <div className="text-xl sm:text-2xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-genetics)" }}>{stats.supervisors}</div>
+          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">مشرفين</div>
+        </div>
+        <div className="p-4 sm:p-5 text-center">
+          <Layers className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-creation)" }} />
+          <div className="text-xl sm:text-2xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-creation)" }}>{stats.categories}</div>
+          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">أقسام</div>
+        </div>
+        <div className="p-4 sm:p-5 text-center">
+          <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-critic)" }} />
+          <div className="text-xl sm:text-2xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-critic)" }}>AI</div>
+          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">نقاشات ذكية</div>
+        </div>
+        </div>
       </section>
 
       {/* Mission card with Basmala (matches reference video) */}
@@ -322,16 +337,6 @@ function HomePagination({ page, total, onChange }: { page: number; total: number
         <ChevronLeft className="h-3.5 w-3.5"/>
       </button>
       <span className="text-[10px] text-muted-foreground ms-2 basis-full text-center">صفحة {page+1} من {pages}</span>
-    </div>
-  );
-}
-
-function StatCard({ value, label, icon: Icon, color }: any) {
-  return (
-    <div className="glass rounded-2xl p-4 text-center" style={{ borderColor: `color-mix(in oklab, ${color} 30%, transparent)` }}>
-      <Icon className="h-5 w-5 mx-auto mb-1.5" style={{ color }} />
-      <div className="text-2xl font-black" style={{ color }}>{value}</div>
-      <div className="text-[10px] text-muted-foreground mt-0.5">{label}</div>
     </div>
   );
 }

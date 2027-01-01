@@ -9,18 +9,26 @@ export { getSiteLang } from "@/lib/lang";
 
 type Result = { id: string; title: string; reason?: string };
 
-export function AISearchButton({ className = "" }: { className?: string }) {
+export function AISearchButton({ className = "", children, variant = "solid" }: { className?: string; children?: React.ReactNode; variant?: "solid" | "outline" }) {
   const [open, setOpen] = useState(false);
+  const base =
+    variant === "outline"
+      ? "inline-flex items-center gap-1.5 px-3 py-2 rounded-full font-bold text-sm transition border border-white/25 bg-white/10 text-foreground hover:bg-white/15"
+      : "inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition glow-emerald";
   return (
     <>
       <button
         onClick={() => setOpen(true)}
         title="بحث ذكي بالذكاء الاصطناعي"
         aria-label="بحث ذكي بالذكاء الاصطناعي"
-        className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition glow-emerald ${className}`}
+        className={`${base} ${className}`}
       >
-        <Search className="h-4 w-4" />
-        <span className="text-xs font-black tracking-wider">AI</span>
+        {children ?? (
+          <>
+            <Search className="h-4 w-4" />
+            <span className="text-xs font-black tracking-wider">AI</span>
+          </>
+        )}
       </button>
       {open && <AISearchDialog onClose={() => setOpen(false)} />}
     </>

@@ -707,7 +707,8 @@ body > .skiptranslate { display: none !important; }
 }
 
 /* --- D3 · cyan galaxy dark: starfield + neon cyan glow --- */
-.style-d3 { font-family: "Sora", "Cairo", system-ui, sans-serif; }
+.style-d3 { font-family: "IBM Plex Sans Arabic", "Sora", "Cairo", system-ui, sans-serif; }
+.style-d3 body { font-family: "IBM Plex Sans Arabic", "Sora", "Cairo", system-ui, sans-serif; }
 .style-d3 body::before {
   background:
     radial-gradient(1px 1px at 20% 30%, oklch(0.95 0.02 220) 100%, transparent 100%) 0 0/200px 200px,
@@ -719,6 +720,16 @@ body > .skiptranslate { display: none !important; }
 .style-d3 .liquid-glass, .style-d3 .glass, .style-d3 .glass-strong, .style-d3 .site-header {
   border: 1px solid oklch(0.7 0.18 200 / 0.45) !important;
   box-shadow: 0 0 20px oklch(0.7 0.18 200 / 0.25), inset 0 0 12px oklch(0.7 0.18 220 / 0.15) !important;
+}
+
+/* Hero cards keep their own accent borders and glows (reference design), overriding the uniform d3 glass border */
+.style-d3 .hero-card-critic {
+  border-color: color-mix(in oklab, var(--c-critic) 45%, transparent) !important;
+  box-shadow: 0 0 22px color-mix(in oklab, var(--c-critic) 28%, transparent), inset 0 0 14px color-mix(in oklab, var(--c-critic) 15%, transparent) !important;
+}
+.style-d3 .hero-card-guest {
+  border-color: color-mix(in oklab, var(--c-guest) 45%, transparent) !important;
+  box-shadow: 0 0 22px color-mix(in oklab, var(--c-guest) 28%, transparent), inset 0 0 14px color-mix(in oklab, var(--c-guest) 15%, transparent) !important;
 }
 
 /* --- D4 · papyrus / ancient manuscript --- */
