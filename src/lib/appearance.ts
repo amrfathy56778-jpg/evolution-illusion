@@ -296,9 +296,3 @@ export function getThemeId(): string {
   if (typeof window === "undefined") return DEFAULT_THEME;
   return localStorage.getItem(THEME_KEY) ?? DEFAULT_THEME;
 }
-
-// Backward compatibility for legacy calls
-export function applyTokens(tokens: ThemeTokens) {
-  // Treat legacy single-tokens object as dark; derive minimal light fallback.
-  applyVariant({ dark: tokens, light: tokens });
-}

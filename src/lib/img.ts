@@ -15,12 +15,3 @@ export function thumb(url: string | null | undefined, width = 800, quality = 70)
     return url;
   }
 }
-
-// Rewrite <img src="…supabase…object/public/…"> inside stored HTML so
-// in-article images also flow through the transformer.
-export function transformHtmlImages(html: string, width = 900, quality = 72): string {
-  return html.replace(/<img\b([^>]*?)\bsrc=(["'])([^"']+)\2/gi, (m, attrs, q, src) => {
-    const t = thumb(src, width, quality);
-    return `<img${attrs} src=${q}${t}${q}`;
-  });
-}
