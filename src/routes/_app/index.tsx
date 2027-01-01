@@ -200,25 +200,25 @@ function Home() {
         </div>
 
         <div className="relative grid grid-cols-4 divide-x divide-x-reverse divide-white/10 border-t border-white/10">
-        <div className="p-4 sm:p-5 text-center">
-          <FileText className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-evolution)" }} />
-          <div className="text-lg sm:text-xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-evolution)" }}>{stats.posts}</div>
-          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">منشور</div>
+        <div className="p-3 sm:p-4 text-center">
+          <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-evolution)" }} />
+          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-evolution)" }}>{stats.posts}</div>
+          <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">منشور</div>
         </div>
-        <div className="p-4 sm:p-5 text-center">
-          <Users className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-genetics)" }} />
-          <div className="text-lg sm:text-xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-genetics)" }}>{stats.supervisors}</div>
-          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">مشرفين</div>
+        <div className="p-3 sm:p-4 text-center">
+          <Users className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-genetics)" }} />
+          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-genetics)" }}>{stats.supervisors}</div>
+          <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">مشرفين</div>
         </div>
-        <div className="p-4 sm:p-5 text-center">
-          <Layers className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-creation)" }} />
-          <div className="text-lg sm:text-xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-creation)" }}>{stats.categories}</div>
-          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">أقسام</div>
+        <div className="p-3 sm:p-4 text-center">
+          <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-creation)" }} />
+          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-creation)" }}>{stats.categories}</div>
+          <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">أقسام</div>
         </div>
-        <div className="p-4 sm:p-5 text-center">
-          <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 mx-auto mb-1.5" style={{ color: "var(--c-critic)" }} />
-          <div className="text-lg sm:text-xl font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-critic)" }}>AI</div>
-          <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5 whitespace-nowrap">نقاشات ذكية</div>
+        <div className="p-3 sm:p-4 text-center">
+          <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 mx-auto mb-1" style={{ color: "var(--c-critic)" }} />
+          <div className="text-base sm:text-lg font-black" style={{ fontFamily: '"Cairo", "Tajawal", sans-serif', color: "var(--c-critic)" }}>AI</div>
+          <div className="text-[9px] sm:text-[11px] text-muted-foreground mt-0.5 whitespace-nowrap">نقاشات ذكية</div>
         </div>
         </div>
       </section>
