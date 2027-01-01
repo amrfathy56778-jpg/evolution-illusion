@@ -28,8 +28,8 @@ export function AISearchButton({ className = "", children, variant = "solid" }: 
         style={
           variant === "outline"
             ? {
-                background: "radial-gradient(ellipse at 50% 45%, oklch(0.38 0.09 210), oklch(0.16 0.05 238))",
-                border: "1px solid oklch(0.80 0.14 200 / 0.9)",
+                background: "radial-gradient(ellipse at 50% 45%, oklch(0.27 0.07 212), oklch(0.16 0.05 238))",
+                border: "1px solid oklch(0.70 0.12 200 / 0.75)",
                 color: "#ffffff",
               }
             : undefined
