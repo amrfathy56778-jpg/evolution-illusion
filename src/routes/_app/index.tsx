@@ -138,7 +138,7 @@ function Home() {
           style={{ background: "radial-gradient(ellipse 100% 80% at 50% 50%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%), var(--card)" }}>
         <div className="absolute inset-0 pointer-events-none opacity-70" style={{ background: "linear-gradient(135deg, color-mix(in oklab, var(--c-critic) 18%, transparent), transparent 35%, color-mix(in oklab, var(--c-genetics) 12%, transparent) 100%)" }} />
         <div className="relative px-5 pt-9 sm:px-8 sm:pt-10 pb-7 text-center space-y-5">
-          <p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-bold tracking-wide text-primary" style={{ background: "oklch(0.6 0.15 200 / 0.40)" }}>
+          <p className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-[11px] font-bold tracking-wide text-primary" style={{ background: "oklch(0.6 0.15 200 / 0.40)", backdropFilter: "none", WebkitBackdropFilter: "none" }}>
             ◈ تحليل علمي ◈ نقد منهجي ◈ حقيقة موثقة ◈
           </p>
           <h1
