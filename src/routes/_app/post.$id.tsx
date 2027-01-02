@@ -282,7 +282,7 @@ function PostPage() {
               onError={(e) => { const img = e.currentTarget; if (img.src !== p.cover_image_url) img.src = p.cover_image_url; }}
               className="w-full max-h-96 object-cover rounded-3xl bg-white/5"/>
           )}
-          <div className="glass rounded-3xl p-5 sm:p-7">
+          <div className="glass glass-long rounded-3xl p-5 sm:p-7">
             <RichContent html={p.content}/>
           </div>
           <RelatedPosts postId={p.id} category={p.category} title={p.title} />

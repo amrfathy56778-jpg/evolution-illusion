@@ -367,6 +367,8 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
   }
 }
 
+@media (pointer: coarse) { .ambient-orbs::before, .ambient-orbs::after { animation: none !important; } }
+
 /* Global fixes */
 html, body { background: var(--gradient-bg); }
 html { background-color: var(--background); }
@@ -730,6 +732,9 @@ body > .skiptranslate { display: none !important; }
   border-color: color-mix(in oklab, var(--c-guest) 45%, transparent) !important;
 }
 
+html:not(.fx-off) #hero { background: transparent !important; box-shadow: none !important; }
+html.fx-off #hero { background: var(--card) !important; }
+
 /* Hero cards: less transparent (more solid) background, dark and light */
 #hero .hero-card-critic, #hero .hero-card-guest { background: transparent; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html.light #hero .hero-card-critic, html.light #hero .hero-card-guest { background: oklch(1 0 0 / 0.90); }
@@ -984,6 +989,8 @@ html[class] .pagination-glow:not(.pagination-active):not([aria-current="page"]) 
 [data-sonner-toast].app-toast [data-icon] { color: var(--primary); }
 [data-sonner-toast].app-toast[data-type="error"] { border-color: color-mix(in oklab, var(--destructive) 55%, transparent) !important; }
 [data-sonner-toast].app-toast[data-type="error"] [data-icon] { color: var(--destructive); }
+
+html[class] .glass.glass-long { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
 /* Article-open slide transition (View Transitions API, article links only).
    RTL forward push, like a native mobile screen: the new page slides in
