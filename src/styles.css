@@ -884,14 +884,13 @@ nav [aria-label="pagination"] .liquid-glass:not(.pagination-active):not([aria-cu
 .style-dna body > .ambient-orbs { position: relative; z-index: 1; }
 .style-dna body::before {
   content: "";
-  position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; pointer-events: none; z-index: 0;
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; transform: translateZ(0);
   background-image:
     radial-gradient(ellipse 70% 50% at 15% 10%, oklch(0.55 0.2 200 / 0.25), transparent 65%),
     url("/hero-dna-cyan.png");
   background-repeat: no-repeat, no-repeat;
   background-position: center, center right;
   background-size: auto, cover;
-  background-attachment: fixed;
   opacity: 0.55;
 }
 @media (max-width: 640px) {
