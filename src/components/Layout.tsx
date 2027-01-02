@@ -87,7 +87,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className={`relative z-10 mx-auto px-2 sm:px-4 py-4 ${isReadingFocus ? "max-w-5xl" : "max-w-6xl"}`}>
+      <main className={`relative z-10 mx-auto px-2 sm:px-4 pt-2 pb-4 ${isReadingFocus ? "max-w-5xl" : "max-w-6xl"}`}>
         <Outlet />
       </main>
 
