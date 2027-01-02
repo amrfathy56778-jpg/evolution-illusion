@@ -732,7 +732,7 @@ body > .skiptranslate { display: none !important; }
 }
 
 /* Hero cards: less transparent (more solid) background, dark and light */
-#hero .hero-card-critic, #hero .hero-card-guest { background: oklch(0.24 0.03 248 / 0.80); }
+#hero .hero-card-critic, #hero .hero-card-guest { background: oklch(0.24 0.03 248 / 0.40); }
 html.light #hero .hero-card-critic, html.light #hero .hero-card-guest { background: oklch(1 0 0 / 0.90); }
 
 /* Day mode: the icon-circle tints are reduced here. All glow shadows were
