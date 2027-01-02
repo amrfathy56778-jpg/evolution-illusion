@@ -51,14 +51,15 @@ function plainText(html: string): string {
 
 const PAGE_SIZE = 8;
 
-// Scroll the posts list so "آخر المنشورات" sits at the very top of the
-// viewport, past the Quran verse card. window.scrollTo is used instead of
-// scrollIntoView so the section's scroll-mt-20 does not leave the bottom
-// of the verse card peeking at the top.
+// Scroll the posts list so "آخر المنشورات" sits near the top of the
+// viewport, past the Quran verse card, with a small gap above it.
+// window.scrollTo is used instead of scrollIntoView so the section's
+// scroll-mt-20 does not leave the bottom of the verse card peeking at the top.
 function scrollPostsListToTop() {
   const el = document.getElementById("posts-list");
   if (!el) return;
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+  const GAP_ABOVE = 16;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - GAP_ABOVE, behavior: "smooth" });
 }
 
 // Remember where the user was on the homepage before opening a post, so
