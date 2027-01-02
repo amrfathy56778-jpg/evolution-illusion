@@ -51,6 +51,22 @@ function plainText(html: string): string {
 
 const PAGE_SIZE = 8;
 
+// Scroll the posts list so "آخر المنشورات" sits at the very top of the
+// viewport, past the Quran verse card. window.scrollTo is used instead of
+// scrollIntoView so the section's scroll-mt-20 does not leave the bottom
+// of the verse card peeking at the top.
+function scrollPostsListToTop() {
+  const el = document.getElementById("posts-list");
+  if (!el) return;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+}
+
+// Remember where the user was on the homepage before opening a post, so
+// coming back from the article can land at the same place.
+function saveHomeScroll() {
+  sessionStorage.setItem("homeScrollY", String(window.scrollY));
+}
+
 function Home() {
   const { isStaff } = useAuth();
   const search = Route.useSearch();
@@ -114,6 +130,21 @@ function Home() {
     })();
   }, [page]);
 
+  // Coming back from an article: restore the scroll position saved when the
+  // post was opened, once the posts have loaded and the page is tall enough
+  // again (the router's own restoration runs before the async fetch, so it
+  // lands at the top). Runs once per saved position, then clears it.
+  useEffect(() => {
+    if (latest.length === 0) return;
+    const saved = sessionStorage.getItem("homeScrollY");
+    if (saved === null) return;
+    sessionStorage.removeItem("homeScrollY");
+    const y = Number(saved);
+    if (Number.isFinite(y) && y > 0) {
+      window.scrollTo({ top: y, behavior: "instant" });
+    }
+  }, [latest]);
+
   // Full-site search across ALL posts (server-side ilike on title + content)
   useEffect(() => {
     const q = query.trim();
@@ -158,7 +189,7 @@ function Home() {
               href="#posts-list"
               onClick={(e) => {
                 e.preventDefault();
-                document.getElementById("posts-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                scrollPostsListToTop();
               }}
               className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition-opacity hover:opacity-90"
             >
@@ -339,7 +370,7 @@ function Home() {
                     {CAT_LABEL[p.category]}
                   </span>
                 </div>
-                <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="block hover:opacity-80 transition active:scale-[0.98]">
+                <Link to="/post/$id" params={{ id: p.id }} preload="viewport" onClick={saveHomeScroll} className="block hover:opacity-80 transition active:scale-[0.98]">
                   <h3 className="font-black text-lg mb-1.5">{p.title}</h3>
                 </Link>
                 <p className="text-xs font-medium text-muted-foreground line-clamp-3 leading-relaxed">
@@ -350,7 +381,7 @@ function Home() {
                     {p.author_name ?? "—"} · {new Date(p.created_at).toLocaleDateString("ar")}
                   </span>
                   <div className="flex items-center gap-2">
-                    <Link to="/post/$id" params={{ id: p.id }} preload="viewport" className="text-primary font-semibold hover:underline active:opacity-70 transition-opacity">
+                    <Link to="/post/$id" params={{ id: p.id }} preload="viewport" onClick={saveHomeScroll} className="text-primary font-semibold hover:underline active:opacity-70 transition-opacity">
                       اقرأ المزيد ←
                     </Link>
                   </div>
@@ -373,8 +404,7 @@ function HomePagination({ page, total, onChange }: { page: number; total: number
   const go = (p: number) => {
     onChange(Math.max(0, Math.min(pages - 1, p)));
     setTimeout(() => {
-      const el = document.getElementById("posts-list");
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollPostsListToTop();
     }, 50);
   };
   const start = Math.max(0, Math.min(page - 2, pages - 5));
