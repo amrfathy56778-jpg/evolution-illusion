@@ -63,17 +63,11 @@ export const getRouter = () => {
     // scrolled past (preload="viewport") opens instantly on tap instead of
     // re-running its loader and making the slide wait on a network fetch.
     defaultPreloadStaleTime: 30000,
-    // Article slide, direction by route: into a post slides the new page in
-    // from the left; leaving a post slides it back in from the right.
-    // Any other navigation gets no view transition.
+    // TEMPORARY EXPERIMENT (2027-01-02): view transition disabled to test
+    // whether it causes the slow article opening on phones. If it does not
+    // help, restore the article-forward/article-back types below.
     defaultViewTransition: {
-      types: ({ fromLocation, toLocation }) => {
-        const toPost = toLocation.pathname.startsWith("/post/");
-        const fromPost = fromLocation?.pathname.startsWith("/post/");
-        if (toPost) return ["article-forward"];
-        if (fromPost) return ["article-back"];
-        return false;
-      },
+      types: () => false,
     },
     defaultErrorComponent: DefaultErrorComponent,
   });
