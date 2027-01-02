@@ -146,8 +146,7 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
   html { direction: rtl; }
 
   body {
-    background: var(--gradient-bg);
-    background-attachment: fixed;
+    background: transparent;
     color: var(--color-foreground);
     font-family: "Roboto", "Noto Naskh Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
     min-height: 100vh;
@@ -370,11 +369,16 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
 @media (pointer: coarse) { .ambient-orbs::before, .ambient-orbs::after { animation: none !important; } }
 
 /* Global fixes */
-html, body { background: var(--gradient-bg); }
+html { background: var(--background); }
+body { background: transparent; }
+html::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; background: var(--gradient-bg); }
 html { background-color: var(--background); }
 /* Hide Google Translate's default banner ("show original" toolbar) */
 .goog-te-banner-frame, .skiptranslate iframe.goog-te-banner-frame { display: none !important; }
 body { top: 0 !important; }
+.staff-only { display: none; }
+html.staff-hint .staff-only { display: inline; }
+html.staff-hint .guest-only { display: none; }
 .goog-te-gadget, .goog-tooltip, .goog-tooltip:hover, .goog-text-highlight { display: none !important; background: transparent !important; box-shadow: none !important; }
 
 /* === Rich content (TipTap output) === */

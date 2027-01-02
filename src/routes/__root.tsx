@@ -39,6 +39,7 @@ const antiFouc = `(function(){try{
   d.classList.add('style-'+style);
   // FX toggle
   if(ls.getItem('site.fxOff')!=='0') d.classList.add('fx-off');
+  if(ls.getItem('site.staffHint')==='1') d.classList.add('staff-hint');
   // Language
   var lang=ls.getItem('siteLang');
   var m=document.cookie.match(/googtrans=\\/[^/]+\\/([^;]+)/);

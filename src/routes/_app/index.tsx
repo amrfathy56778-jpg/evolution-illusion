@@ -209,10 +209,11 @@ function Home() {
         <Link
           to="/critic"
           className="glass hero-card-critic rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-transform relative overflow-hidden"
-          style={{ borderColor: "color-mix(in oklab, var(--c-critic) 45%, transparent)" }}
+          style={{
+            borderColor: "color-mix(in oklab, var(--c-critic) 45%, transparent)",
+            backgroundImage: "radial-gradient(ellipse 95% 90% at 82% 0%, color-mix(in oklab, var(--c-critic) 18%, transparent), transparent 70%)",
+          }}
         >
-          <div className="absolute inset-0 opacity-[0.18] pointer-events-none"
-               style={{ background: "radial-gradient(ellipse 95% 90% at 82% 0%, var(--c-critic), transparent 70%)" }} />
           <div className="relative flex flex-col h-full min-h-[120px] sm:min-h-[140px] text-right">
             <div className="flex items-start justify-between">
               <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-full grid place-items-center border"
@@ -237,10 +238,11 @@ function Home() {
         <Link
           to={isStaff ? "/critique" : "/guest-post"}
           className="glass hero-card-guest rounded-[1.75rem] px-3 pt-5 pb-3 sm:p-6 group hover:scale-[1.02] transition-transform relative overflow-hidden"
-          style={{ borderColor: "color-mix(in oklab, var(--c-guest) 45%, transparent)" }}
+          style={{
+            borderColor: "color-mix(in oklab, var(--c-guest) 45%, transparent)",
+            backgroundImage: "radial-gradient(ellipse 95% 90% at 82% 0%, color-mix(in oklab, var(--c-guest) 18%, transparent), transparent 70%)",
+          }}
         >
-          <div className="absolute inset-0 opacity-[0.18] pointer-events-none"
-               style={{ background: "radial-gradient(ellipse 95% 90% at 82% 0%, var(--c-guest), transparent 70%)" }} />
           <div className="relative flex flex-col h-full min-h-[120px] sm:min-h-[140px] text-right">
             <div className="flex items-start justify-between">
               <div className="h-11 w-11 sm:h-14 sm:w-14 rounded-full grid place-items-center border"
@@ -250,9 +252,9 @@ function Home() {
               <ArrowLeft className="h-5 w-5 mt-2.5" style={{ color: "var(--c-guest)" }} />
             </div>
             <div className="pt-4 mt-auto">
-              <p className="text-[13px] sm:text-sm font-bold" style={{ color: "var(--c-guest)" }}>{isStaff ? "إدارة المحتوى" : "شارك بطرحك"}</p>
-              <h3 className="text-[15px] sm:text-xl font-black leading-snug whitespace-nowrap">{isStaff ? "إضافة منشور" : "النشر كضيف"}</h3>
-              <p className="text-xs text-muted-foreground mt-1">{isStaff ? "انشر مقالاً جديداً بالأقسام" : "أرسل طرحك للمراجعة"}</p>
+              <p className="text-[13px] sm:text-sm font-bold" style={{ color: "var(--c-guest)" }}><span className="guest-only">شارك بطرحك</span><span className="staff-only">إدارة المحتوى</span></p>
+              <h3 className="text-[15px] sm:text-xl font-black leading-snug whitespace-nowrap"><span className="guest-only">النشر كضيف</span><span className="staff-only">إضافة منشور</span></h3>
+              <p className="text-xs text-muted-foreground mt-1"><span className="guest-only">أرسل طرحك للمراجعة</span><span className="staff-only">انشر مقالاً جديداً بالأقسام</span></p>
             </div>
           </div>
         </Link>

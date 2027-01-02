@@ -25,9 +25,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const loadRoles = async (uid: string | null) => {
-    if (!uid) { setRoles([]); return; }
-    const { data } = await supabase.from("user_roles").select("role").eq("user_id", uid);
-    setRoles((data ?? []).map((r) => r.role as Role));
+    const setStaffHint = (staff: boolean) => {
+      localStorage.setItem("site.staffHint", staff ? "1" : "0");
+      document.documentElement.classList.toggle("staff-hint", staff);
+    };
+    if (!uid) { setRoles([]); setStaffHint(false); return; }
+    const { data, error } = await supabase.from("user_roles").select("role").eq("user_id", uid);
+    const nextRoles = (data ?? []).map((r) => r.role as Role);
+    setRoles(nextRoles);
+    if (!error) setStaffHint(nextRoles.includes("owner") || nextRoles.includes("moderator"));
   };
 
   useEffect(() => {
