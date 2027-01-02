@@ -156,6 +156,10 @@ function Home() {
           <div className="flex gap-2 justify-center pt-1 w-full max-w-[275px] mx-auto">
             <a
               href="#posts-list"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("posts-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
               className="flex-[1.2] inline-flex items-center justify-center gap-2 rounded-full bg-primary text-primary-foreground px-3 py-3 text-[13px] sm:text-sm font-black whitespace-nowrap transition-opacity hover:opacity-90"
             >
               <BookOpen className="h-5 w-5 shrink-0" />
