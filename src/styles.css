@@ -341,17 +341,16 @@ html.light .text-gradient-emerald { background: linear-gradient(135deg, oklch(0.
     content: "";
     position: fixed;
     width: 420px; height: 420px; border-radius: 50%;
-    filter: blur(60px);
     opacity: 0.22;
     pointer-events: none;
     z-index: 0;
   }
   .ambient-orbs::before {
-    background: oklch(0.7 0.2 195);
+    background: radial-gradient(circle, oklch(0.7 0.2 195) 0%, transparent 70%);
     top: -10%; right: -10%;
   }
   .ambient-orbs::after {
-    background: oklch(0.6 0.22 295);
+    background: radial-gradient(circle, oklch(0.6 0.22 295) 0%, transparent 70%);
     bottom: -15%; left: -10%;
   }
   /* Animate when motion allowed */
